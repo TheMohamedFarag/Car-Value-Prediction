@@ -16,7 +16,7 @@ log = get_logger(__name__)
 
 
 def load_split(path: Path | None = None) -> dict[str, Any]:
-    """Load Member 3's frozen train/test split (``artifacts/splits/split_data.pkl``).
+    """Load Member 3's frozen train/test split (``src/resources/data/split_data.pkl``).
 
     Args:
         path: Optional override of ``paths.split_data``.

@@ -16,7 +16,7 @@ from src.conf.config import resolve_path
 @pytest.fixture(scope="session")
 def split() -> dict[str, Any]:
     if not resolve_path("split_data").exists():
-        pytest.skip("artifacts/splits/split_data.pkl not present")
+        pytest.skip("src/resources/data/split_data.pkl not present")
     from src.utils.io import load_split
 
     return load_split()

@@ -5,14 +5,14 @@
     "target": "price"
   },
   "paths": {
-    "split_data": "artifacts/splits/split_data.pkl",
+    "split_data": "src/resources/data/split_data.pkl",
     "legacy_src_dir": "src",
     "resources_dir": "src/resources",
     "best_model": "src/resources/best_model.pkl",
     "model_metadata": "src/resources/model_metadata.json",
-    "evaluation_json": "artifacts/metrics/evaluation_report.json",
-    "robustness_csv": "artifacts/metrics/robustness_report.csv",
-    "test_predictions_csv": "artifacts/predictions/best_model_test_predictions.csv",
+    "evaluation_json": "src/resources/metrics/evaluation_report.json",
+    "robustness_csv": "src/resources/metrics/robustness_report.csv",
+    "test_predictions_csv": "src/resources/predictions/best_model_test_predictions.csv",
     "figures_dir": "reports/figures",
     "log_file": "logs.log"
   },

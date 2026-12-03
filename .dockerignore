@@ -6,8 +6,7 @@
 .ipynb_checkpoints/
 data/
 notebooks/
-artifacts/predictions/
-artifacts/models.zip
-artifacts/models/
+artifacts/
+src/resources/predictions/
 experiments/
 logs.log*

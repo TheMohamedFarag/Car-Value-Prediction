@@ -16,7 +16,8 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 catboost_info/
-artifacts/models/
+# output folder of the earlier stage scripts (src/05-07)
+artifacts/
 
 # Experiment feature cache
 experiments/cache/

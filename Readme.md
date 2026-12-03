@@ -20,7 +20,7 @@ these scores are optimistic for unusual listings. See
 ├── src
 │   ├── conf           # project configuration (design.json) and config.py
 │   ├── main           # training, prediction, evaluation and plots
-│   ├── resources      # trained model and its metadata
+│   ├── resources      # trained model, data split, metrics and predictions
 │   ├── template_app   # all logic of the Flask application
 │   └── utils          # helper functions
 ├── tests              # test suite, test_all.sh, Postman collection
@@ -34,8 +34,10 @@ these scores are optimistic for unusual listings. See
 ```
 
 Also in the repository, for the team workflow: `notebooks/`, `docs/`,
-`reports/`, `artifacts/`, `experiments/` (model benchmarks, not used to
-predict), `streamlit_app.py`, and the earlier stage scripts in `src/`.
+`reports/`, `experiments/` (model benchmarks and the earlier run logs and
+metrics, not used to predict), `streamlit_app.py`, and the earlier stage scripts
+in `src/`. Those stage scripts (`05`-`07`) still write to an `artifacts/` folder
+if rerun; it is ignored by Git and not read by the application.
 
 ## Setup
 
@@ -71,7 +73,7 @@ Optional extras: `requirements-experiments.txt` (rerun the benchmarks) and
 `requirements-dev.txt` (also notebooks).
 
 **Data:** the cleaned CSV is not in Git. Predicting needs no data file. The
-training split built from it is in `artifacts/splits/split_data.pkl`.
+training split built from it is in `src/resources/data/split_data.pkl`.
 
 ## Local usage
 

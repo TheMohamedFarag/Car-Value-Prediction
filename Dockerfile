@@ -31,15 +31,12 @@ ADD run.py run.py
 # extra for this project: the Streamlit dashboard and what it displays
 ADD streamlit_app.py streamlit_app.py
 ADD reports reports
-ADD artifacts/metrics artifacts/metrics
-# the data split is only needed by the tests, and removed after them
-ADD artifacts/splits artifacts/splits
 
 # run tests
 RUN sed -i 's/\r$//' tests/test_all.sh \
   && chmod +x tests/test_all.sh \
   && tests/test_all.sh \
-  && rm -r tests artifacts/splits
+  && rm -r tests src/resources/data
 
 EXPOSE 5000 8501
 CMD ["python3", "-u", "run_app.py"]
