@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Car Value Prediction API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "base", "value": "http://127.0.0.1:5000"}],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{base}}/health"}},
+    {"name": "Model info", "request": {"method": "GET", "url": "{{base}}/model-info"}},
+    {"name": "Predict one car", "request": {"method": "POST", "url": "{{base}}/predict",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\"make\": \"toyota\", \"model\": \"camry\", \"year\": 2015, \"mileage\": 90000, \"condition\": \"good\", \"cylinders\": \"4 cylinders\", \"fuel\": \"gas\", \"title_status\": \"clean\", \"transmission\": \"automatic\", \"drive\": \"fwd\", \"type\": \"sedan\"}"}}},
+    {"name": "Predict two cars", "request": {"method": "POST", "url": "{{base}}/predict",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\"records\": [{\"make\": \"chevy\", \"model\": \"Silverado 1500\", \"year\": 2018, \"mileage\": 60000}, {\"make\": \"ford\", \"model\": \"F 150\", \"year\": 2012, \"mileage\": 130000}]}"}}},
+    {"name": "Bad request (400)", "request": {"method": "POST", "url": "{{base}}/predict",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "[]"}}}
+  ]
+}
