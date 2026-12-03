@@ -1,0 +1,167 @@
+# Car Value Prediction
+
+Predicts the asking price of a used car from its make, model, year, mileage and
+listing details. One XGBoost model, served through a Flask API and a Streamlit
+dashboard.
+
+| Metric | Cross-validation (5 folds) | Held-out test |
+|---|---|---|
+| R² | 0.858 | 0.868 |
+| MAE | $2,654 | $2,598 |
+| RMSE | $5,322 | $5,116 |
+
+Price outliers were filtered on the whole dataset before the train/test split, so
+these scores are optimistic for unusual listings. See
+[docs/09_model_evaluation.md](docs/09_model_evaluation.md).
+
+## Project structure
+
+```
+├── src
+│   ├── conf           # project configuration (design.json) and config.py
+│   ├── main           # training, prediction, evaluation and plots
+│   ├── resources      # trained model and its metadata
+│   ├── template_app   # all logic of the Flask application
+│   └── utils          # helper functions
+├── tests              # test suite, test_all.sh, Postman collection
+├── docker-compose.yml # Flask API and Streamlit services
+├── Dockerfile         # image that installs, tests and runs the application
+├── logs.log           # written when the code runs (not in Git)
+├── Readme.md
+├── requirements.txt   # pip freeze of the application environment
+├── run_app.py         # entry point of the Flask application
+└── run.py             # entry point for local usage
+```
+
+Also in the repository, for the team workflow: `notebooks/`, `docs/`,
+`reports/`, `artifacts/`, `experiments/` (model benchmarks, not used to
+predict), `streamlit_app.py`, and the earlier stage scripts in `src/`.
+
+## Setup
+
+Use Python 3.11. With `venv`:
+
+```powershell
+py -3.11 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+```powershell
+pip install -r requirements.txt
+```
+
+Or with conda:
+
+```powershell
+conda create --name car_value python=3.11
+```
+
+```powershell
+conda activate car_value
+```
+
+```powershell
+pip install -r requirements.txt
+```
+
+Optional extras: `requirements-experiments.txt` (rerun the benchmarks) and
+`requirements-dev.txt` (also notebooks).
+
+**Data:** the cleaned CSV is not in Git. Predicting needs no data file. The
+training split built from it is in `artifacts/splits/split_data.pkl`.
+
+## Local usage
+
+```powershell
+python run.py predict --make toyota --model camry --year 2015 --mileage 90000
+```
+
+```powershell
+python run.py predict --csv cars.csv --out predictions.csv
+```
+
+```powershell
+python run.py train
+```
+
+```powershell
+python run.py evaluate
+```
+
+```powershell
+python run.py robustness
+```
+
+## Flask API
+
+```powershell
+python run_app.py
+```
+
+| Method and path | Purpose |
+|---|---|
+| `GET /health` | is the model loadable |
+| `GET /model-info` | model, parameters, metrics |
+| `POST /predict` | one car, a list, or `{"records": [...]}` |
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/predict -ContentType "application/json" -Body '{"make":"toyota","model":"camry","year":2015,"mileage":90000}'
+```
+
+**Postman:** import `tests/postman_collection.json`, start the API, then send the
+requests in the collection.
+
+## Streamlit dashboard
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+## Docker
+
+```powershell
+docker build -t car-value-app .
+```
+
+```powershell
+docker run --rm -p 5000:5000 car-value-app
+```
+
+```powershell
+docker compose up --build
+```
+
+The build runs the test suite and fails if a test fails.
+
+## Tests and logging
+
+```powershell
+python -m pytest -q
+```
+
+Every module logs to `logs.log` with time, level, module, function and line
+number. All settings live in `src/conf/design.json`; `src/conf/config.py` reads
+them (`get_default("NUM_FOLDS")`, `get_default("SCORING")`).
+
+## Version control
+
+Work on a branch, then open a pull request into `main`:
+
+```powershell
+git checkout -b feature/my-change
+```
+
+```powershell
+git add -A
+```
+
+```powershell
+git commit -m "Describe the change"
+```
+
+```powershell
+git push -u origin feature/my-change
+```
