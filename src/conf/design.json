@@ -14,7 +14,7 @@
     "robustness_csv": "artifacts/metrics/robustness_report.csv",
     "test_predictions_csv": "artifacts/predictions/best_model_test_predictions.csv",
     "figures_dir": "reports/figures",
-    "log_file": "logs/logs.log"
+    "log_file": "logs.log"
   },
   "logging": {
     "level": "INFO",
@@ -85,7 +85,8 @@
   },
   "cross_validation": {
     "folds": 5,
-    "seed": 2026
+    "seed": 2026,
+    "scoring": "r2"
   },
   "evaluation": {
     "bootstrap_trials": 200,
@@ -102,11 +103,56 @@
     "prediction_interval_quantiles": [
       0.1,
       0.9
+    ],
+    "mape_price_floor": 1000,
+    "interval_price_floor": 500,
+    "year_bins": [
+      0,
+      1995,
+      2005,
+      2010,
+      2015,
+      2020,
+      3000
+    ],
+    "year_labels": [
+      "<1995",
+      "1995-04",
+      "2005-09",
+      "2010-14",
+      "2015-19",
+      "2020+"
     ]
   },
   "app": {
     "title": "Car Value Prediction",
     "max_batch_rows": 5000,
     "top_models_per_make": 60
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "max_records": 5000
+  },
+  "features": {
+    "onehot_min_frequency_linear": 20,
+    "onehot_min_frequency_tree": 50
+  },
+  "robustness": {
+    "standard_rows": 2000,
+    "min_standard_r2": 0.5,
+    "base_car": {
+      "make": "toyota",
+      "model": "camry",
+      "year": 2015,
+      "mileage": 90000,
+      "condition": "good",
+      "cylinders": "4 cylinders",
+      "fuel": "gas",
+      "title_status": "clean",
+      "transmission": "automatic",
+      "drive": "fwd",
+      "type": "sedan"
+    }
   }
 }

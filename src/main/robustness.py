@@ -23,10 +23,7 @@ from src.utils.logger import get_logger
 
 log = get_logger(__name__)
 
-BASE_CAR: dict[str, Any] = {"make": "toyota", "model": "camry", "year": 2015,
-                            "mileage": 90000, "condition": "good", "cylinders": "4 cylinders",
-                            "fuel": "gas", "title_status": "clean",
-                            "transmission": "automatic", "drive": "fwd", "type": "sedan"}
+BASE_CAR: dict[str, Any] = get_config()["robustness"]["base_car"]
 
 
 def _valid(prices: np.ndarray) -> bool:
@@ -79,7 +76,8 @@ def _check(name: str, fn: Callable[[], tuple[bool, str, int]]) -> dict[str, Any]
 
 
 def run_robustness(model: BaseEstimator | None = None, metadata: dict[str, Any] | None = None,
-                   n_standard: int = 2000, save: bool = True) -> pd.DataFrame:
+                   n_standard: int | None = None,
+                   save: bool = True) -> pd.DataFrame:
     """Run every scenario and return a pass/fail report.
 
     Args:
@@ -93,6 +91,8 @@ def run_robustness(model: BaseEstimator | None = None, metadata: dict[str, Any] 
     """
     model = model or load_model()
     meta = metadata or load_metadata()
+    limits = get_config()["robustness"]
+    n_standard = n_standard or limits["standard_rows"]
     data = load_split()
     Xs = data["X_test"].head(n_standard)
     ys = data["y_test"].head(n_standard)
@@ -100,7 +100,7 @@ def run_robustness(model: BaseEstimator | None = None, metadata: dict[str, Any] 
     def standard() -> tuple[bool, str, int]:
         r = predict_price(Xs, model, meta)
         m = regression_metrics(ys, r.price)
-        return _valid(r.price) and m["r2"] > 0.5, f"R2={m['r2']:.3f} MAE=${m['mae']:,.0f}", len(Xs)
+        return _valid(r.price) and m["r2"] > limits["min_standard_r2"], f"R2={m['r2']:.3f} MAE=${m['mae']:,.0f}", len(Xs)
 
     def scenario(rows_fn: Callable[[], list[dict[str, Any]]]) -> Callable[[], tuple[bool, str, int]]:
         def run() -> tuple[bool, str, int]:

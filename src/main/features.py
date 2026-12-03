@@ -20,6 +20,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder, RobustScaler, TargetEncoder
 
+from src.conf.config import get_config, get_default
 from src.utils.legacy import load_fe
 
 CAT_COLS = ["make", "condition", "cylinders", "fuel", "title_status",
@@ -104,7 +105,8 @@ class FeatureEncoder(BaseEstimator, TransformerMixin):
         if self.target_encode:
             if y is None:
                 raise ValueError("target_encode=True needs y")
-            self.target_encoder_ = TargetEncoder(target_type="continuous", random_state=42)
+            self.target_encoder_ = TargetEncoder(target_type="continuous",
+                                                 random_state=get_default("RANDOM_STATE"))
             te = self.target_encoder_.fit_transform(df[TARGET_ENCODE_COLS].astype(object), y)
         self.cat_cols_ = categorical_columns(self.raw_model)
         self.num_cols_ = [c for c in df.columns if c not in CAT_COLS + HIGH_CARD_COLS]
@@ -115,11 +117,13 @@ class FeatureEncoder(BaseEstimator, TransformerMixin):
             self.imputer_ = SimpleImputer(strategy="median").fit(num)
             if self.encoding == "onehot_scaled":
                 self.scaler_ = RobustScaler().fit(self.imputer_.transform(num))
-                self.ohe_ = OneHotEncoder(min_frequency=20, handle_unknown="infrequent_if_exist",
-                                          sparse_output=True).fit(cats)
+                self.ohe_ = OneHotEncoder(
+                    min_frequency=get_config()["features"]["onehot_min_frequency_linear"],
+                    handle_unknown="infrequent_if_exist", sparse_output=True).fit(cats)
             else:
-                self.ohe_ = OneHotEncoder(min_frequency=50, handle_unknown="ignore",
-                                          sparse_output=False, dtype=np.float32).fit(cats)
+                self.ohe_ = OneHotEncoder(
+                    min_frequency=get_config()["features"]["onehot_min_frequency_tree"],
+                    handle_unknown="ignore", sparse_output=False, dtype=np.float32).fit(cats)
         else:
             self.levels_ = {c: np.sort(cats[c].unique()) for c in self.cat_cols_}
         return self._encode(num, cats)

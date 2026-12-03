@@ -57,3 +57,33 @@ def resolve_path(key: str, config: dict[str, Any] | None = None) -> Path:
         raise KeyError(f"'{key}' is not defined in design.json -> paths")
     p = Path(cfg["paths"][key])
     return p if p.is_absolute() else PROJECT_ROOT / p
+
+
+#: Named defaults: ``NAME -> (section, key)`` in ``design.json``.
+_DEFAULTS: dict[str, tuple[str, str]] = {
+    "NUM_FOLDS": ("cross_validation", "folds"),
+    "SCORING": ("cross_validation", "scoring"),
+    "CV_SEED": ("cross_validation", "seed"),
+    "RANDOM_STATE": ("project", "random_state"),
+    "TARGET": ("project", "target"),
+}
+
+
+def get_default(name: str) -> Any:
+    """Return one named default from ``design.json``.
+
+    Args:
+        name: ``NUM_FOLDS``, ``SCORING``, ``CV_SEED``, ``RANDOM_STATE`` or ``TARGET``.
+
+    Returns:
+        The configured value.
+
+    Raises:
+        KeyError: If ``name`` is not a known default.
+    """
+    section, key = _DEFAULTS[name]
+    return get_config()[section][key]
+
+
+NUM_FOLDS: int = get_default("NUM_FOLDS")
+SCORING: str = get_default("SCORING")

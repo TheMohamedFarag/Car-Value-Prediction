@@ -22,7 +22,7 @@ import xgboost as xgb
 from sklearn.model_selection import KFold
 from sklearn.pipeline import Pipeline
 
-from src.conf.config import get_config, resolve_path
+from src.conf.config import get_config, get_default, resolve_path
 from src.main.evaluation import regression_metrics
 from src.main.features import CarFeatureBuilder, FeatureEncoder
 from src.utils.io import load_split, save_json
@@ -72,10 +72,10 @@ def cross_validate(X: pd.DataFrame, y: pd.Series,
         ``(per_fold_metrics, out_of_fold_predictions)``.
     """
     cfg = config or get_config()
-    cv = cfg["cross_validation"]
+    num_folds, scoring = get_default("NUM_FOLDS"), get_default("SCORING")
     oof = np.zeros(len(X))
     rows = []
-    kf = KFold(n_splits=cv["folds"], shuffle=True, random_state=cv["seed"])
+    kf = KFold(n_splits=num_folds, shuffle=True, random_state=get_default("CV_SEED"))
     for i, (tr, va) in enumerate(kf.split(X), 1):
         pipe = build_pipeline(cfg).fit(X.iloc[tr], y.iloc[tr])
         oof[va] = np.clip(pipe.predict(X.iloc[va]), 0, None)
@@ -84,9 +84,11 @@ def cross_validate(X: pd.DataFrame, y: pd.Series,
         rows.append({"fold": i, "r2": m["r2"], "mae": m["mae"], "rmse": m["rmse"],
                      "train_r2": train["r2"], "train_mae": train["mae"],
                      "train_rmse": train["rmse"]})
-        log.info("CV fold %d/%d: R2=%.4f (train %.4f) RMSE=$%.0f", i, cv["folds"], m["r2"],
+        log.info("CV fold %d/%d: R2=%.4f (train %.4f) RMSE=$%.0f", i, num_folds, m["r2"],
                  train["r2"], m["rmse"])
-    return pd.DataFrame(rows), oof
+    folds = pd.DataFrame(rows)
+    log.info("CV %s: mean %.4f", scoring, folds[scoring].mean())
+    return folds, oof
 
 
 def build_input_schema(X_train: pd.DataFrame, config: dict[str, Any] | None = None
@@ -121,7 +123,7 @@ def relative_error_interval(y_true: pd.Series, y_pred: np.ndarray,
     """Quantiles of ``actual / predicted``, used to show a realistic price range."""
     cfg = config or get_config()
     lo, hi = cfg["evaluation"]["prediction_interval_quantiles"]
-    ratio = np.asarray(y_true, float) / np.clip(np.asarray(y_pred, float), 500, None)
+    ratio = np.asarray(y_true, float) / np.clip(np.asarray(y_pred, float), cfg["evaluation"]["interval_price_floor"], None)
     return {"low_q": lo, "high_q": hi, "low_ratio": float(np.quantile(ratio, lo)),
             "high_ratio": float(np.quantile(ratio, hi))}
 

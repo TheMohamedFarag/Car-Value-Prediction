@@ -40,7 +40,8 @@ def regression_metrics(y_true: Any, y_pred: Any) -> dict[str, float]:
     yp = np.asarray(y_pred, dtype=float)
     if yt.shape != yp.shape or yt.size == 0:
         raise ValueError(f"y_true {yt.shape} and y_pred {yp.shape} must be equal, non-empty")
-    big = yt >= 1000
+    floor = get_config()["evaluation"]["mape_price_floor"]
+    big = yt >= floor
     mape = float(np.mean(np.abs(yp[big] - yt[big]) / yt[big]) * 100) if big.any() else float("nan")
     return {"mae": float(mean_absolute_error(yt, yp)),
             "rmse": float(np.sqrt(mean_squared_error(yt, yp))),
@@ -69,14 +70,14 @@ def prediction_frame(X: pd.DataFrame, y_true: pd.Series, y_pred: np.ndarray,
     df["y_pred"] = np.asarray(y_pred, dtype=float)
     df["residual"] = df["y_pred"] - df["y_true"]          # >0 = over-prediction
     df["abs_error"] = df["residual"].abs()
-    df["pct_error"] = df["abs_error"] / df["y_true"].clip(lower=1000) * 100
+    ev = cfg["evaluation"]
+    df["pct_error"] = df["abs_error"] / df["y_true"].clip(lower=ev["mape_price_floor"]) * 100
     bands = cfg["evaluation"]["price_bands"]
     labels = [f"${a/1000:g}k-{b/1000:g}k" if b < 1e8 else f"${a/1000:g}k+"
               for a, b in zip(bands[:-1], bands[1:])]
     df["price_band"] = pd.cut(df["y_true"], bins=bands, labels=labels, right=False)
-    df["year_bucket"] = pd.cut(df["year"], bins=[0, 1995, 2005, 2010, 2015, 2020, 3000],
-                               labels=["<1995", "1995-04", "2005-09", "2010-14",
-                                       "2015-19", "2020+"], right=False)
+    df["year_bucket"] = pd.cut(df["year"], bins=ev["year_bins"], labels=ev["year_labels"],
+                               right=False)
     return df
 
 

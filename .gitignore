@@ -15,9 +15,11 @@ __pycache__/
 venv/
 .pytest_cache/
 .ipynb_checkpoints/
-logs/logs.log*
 catboost_info/
 artifacts/models/
 
 # Experiment feature cache
 experiments/cache/
+
+# Log file at the repository root
+logs.log*

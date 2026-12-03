@@ -54,3 +54,13 @@ def test_prediction_loads_no_benchmark_dependencies() -> None:
     done = subprocess.run([sys.executable, "-W", "ignore", "-c", code], cwd=PROJECT_ROOT,
                           capture_output=True, text=True)
     assert done.returncode == 0, done.stderr[-800:]
+
+
+def test_get_default_reads_design_json() -> None:
+    from src.conf.config import NUM_FOLDS, SCORING, get_default
+
+    cfg = get_config()
+    assert NUM_FOLDS == cfg["cross_validation"]["folds"] == get_default("NUM_FOLDS")
+    assert SCORING == get_default("SCORING") == "r2"
+    with pytest.raises(KeyError):
+        get_default("NOPE")
