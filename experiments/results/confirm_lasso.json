@@ -1,0 +1,40 @@
+{
+  "algorithm": "lasso",
+  "device": "cpu",
+  "threads": 14,
+  "variant": {
+    "target": "raw",
+    "encoder": {
+      "encoding": "onehot_scaled",
+      "target_encode": true,
+      "interactions": true
+    }
+  },
+  "params": {
+    "alpha": 0.03
+  },
+  "r2_mean": 0.7349307308548617,
+  "r2_std": 0.004163834176978491,
+  "mae_mean": 3885.5985371761262,
+  "mae_std": 13.466248772701789,
+  "rmse_mean": 7259.596585793321,
+  "rmse_std": 120.81059114669239,
+  "fit_s_mean": 41.08428754000052,
+  "fit_s_std": 0.7055586208540051,
+  "predict_s_mean": 0.0018527599982917308,
+  "predict_s_std": 0.00032530705565309584,
+  "train_r2_mean": 0.7368956281677536,
+  "train_r2_std": 0.0042988296155963696,
+  "train_mae_mean": 3876.1027906709314,
+  "train_mae_std": 12.125756965778496,
+  "train_rmse_mean": 7233.416333342163,
+  "train_rmse_std": 43.77971067414522,
+  "oof_r2": 0.7349481501054316,
+  "oof_mae": 3885.598430441713,
+  "oof_rmse": 7260.600017568951,
+  "r2_gap": 0.0019648973128918445,
+  "model_size_mb": 0.198237,
+  "load_s": 0.03236440000182483,
+  "latency_1_ms": 39.08349999983329,
+  "latency_1000_ms": 53.71829999785405
+}

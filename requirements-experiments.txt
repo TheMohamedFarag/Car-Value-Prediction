@@ -1,0 +1,7 @@
+# Extra libraries needed only to rerun the benchmarks in experiments/.
+-r requirements.txt
+lightgbm==4.7.0
+catboost==1.2.10
+optuna==5.1.0
+psutil==7.2.2
+threadpoolctl==3.8.0

@@ -1,0 +1,15 @@
+.venv/
+.git/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+logs/
+data/
+notebooks/
+tests/
+artifacts/splits/
+artifacts/predictions/
+artifacts/models.zip
+artifacts/models/
+experiments/

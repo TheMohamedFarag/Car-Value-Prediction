@@ -1,0 +1,102 @@
+{
+  "linear": {
+    "params": {},
+    "search_rmse": 7294.1564278805545,
+    "search_r2": 0.7322969149331959
+  },
+  "ridge": {
+    "params": {
+      "alpha": 3.0
+    },
+    "search_rmse": 7288.418825548356,
+    "search_r2": 0.7327267771167592
+  },
+  "lasso": {
+    "params": {
+      "alpha": 0.03
+    },
+    "search_rmse": 7292.1478730036615,
+    "search_r2": 0.732441610614126
+  },
+  "hist_gbm": {
+    "params": {
+      "max_iter": 1311,
+      "learning_rate": 0.09831630346575394,
+      "max_leaf_nodes": 70,
+      "min_samples_leaf": 14,
+      "l2_regularization": 0.02947173616380507
+    },
+    "search_rmse": 5550.737755346342,
+    "search_r2": 0.844997475088548,
+    "trials": {
+      "COMPLETE": 19,
+      "PRUNED": 1
+    }
+  },
+  "lightgbm": {
+    "params": {
+      "n_estimators": 2538,
+      "num_leaves": 77,
+      "learning_rate": 0.030353262628854915,
+      "min_child_samples": 6,
+      "subsample": 0.8962518285855997,
+      "colsample_bytree": 0.40908286397359145,
+      "reg_lambda": 0.0060195565332520065,
+      "reg_alpha": 0.005888060118194845,
+      "cat_smooth": 1.769380061946455
+    },
+    "search_rmse": 5342.461489814977,
+    "search_r2": 0.8564270640933523,
+    "trials": {
+      "COMPLETE": 39,
+      "PRUNED": 1
+    }
+  },
+  "xgboost": {
+    "params": {
+      "n_estimators": 2616,
+      "max_depth": 8,
+      "learning_rate": 0.02085643951063271,
+      "subsample": 0.6868280795218603,
+      "colsample_bytree": 0.4906837862234446,
+      "min_child_weight": 1.1369810253402264,
+      "reg_lambda": 1.204833604416499,
+      "reg_alpha": 0.02132224155521333
+    },
+    "search_rmse": 5297.261061814911,
+    "search_r2": 0.8588134414655121,
+    "trials": {
+      "COMPLETE": 30,
+      "PRUNED": 3
+    }
+  },
+  "catboost": {
+    "params": {
+      "iterations": 5934,
+      "depth": 10,
+      "learning_rate": 0.03741383555418307,
+      "l2_leaf_reg": 4.066089661307727,
+      "random_strength": 1.047452314055521,
+      "bagging_temperature": 0.46404984934511373
+    },
+    "search_rmse": 5489.508958278914,
+    "search_r2": 0.848439320567923,
+    "trials": {
+      "COMPLETE": 26
+    }
+  },
+  "random_forest": {
+    "params": {
+      "n_estimators": 490,
+      "max_depth": 36,
+      "min_samples_leaf": 1,
+      "max_features": 0.2681862286846154,
+      "max_samples": 0.5825320294340453
+    },
+    "search_rmse": 5891.5237364702025,
+    "search_r2": 0.8253378542458574,
+    "trials": {
+      "COMPLETE": 8
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "project": {
+    "name": "car-value-prediction",
+    "random_state": 42,
+    "target": "price"
+  },
+  "paths": {
+    "split_data": "artifacts/splits/split_data.pkl",
+    "legacy_src_dir": "src",
+    "resources_dir": "src/resources",
+    "best_model": "src/resources/best_model.pkl",
+    "model_metadata": "src/resources/model_metadata.json",
+    "evaluation_json": "artifacts/metrics/evaluation_report.json",
+    "robustness_csv": "artifacts/metrics/robustness_report.csv",
+    "test_predictions_csv": "artifacts/predictions/best_model_test_predictions.csv",
+    "figures_dir": "reports/figures",
+    "log_file": "logs/logs.log"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s | %(levelname)-8s | %(name)s.%(funcName)s:%(lineno)d | %(message)s"
+  },
+  "data": {
+    "input_columns": [
+      "make",
+      "model",
+      "year",
+      "mileage",
+      "condition",
+      "cylinders",
+      "fuel",
+      "title_status",
+      "transmission",
+      "drive",
+      "type"
+    ],
+    "numeric_columns": [
+      "year",
+      "mileage"
+    ],
+    "categorical_columns": [
+      "make",
+      "model",
+      "condition",
+      "cylinders",
+      "fuel",
+      "title_status",
+      "transmission",
+      "drive",
+      "type"
+    ],
+    "missing_token": "unknown",
+    "valid_ranges": {
+      "year": [
+        1900,
+        2027
+      ],
+      "mileage": [
+        0,
+        1500000
+      ]
+    }
+  },
+  "final_model": {
+    "algorithm": "xgboost",
+    "selected_by": "experiments/ (see experiments/results/selection.json)",
+    "target": "raw",
+    "encoder": {
+      "encoding": "native",
+      "target_encode": true
+    },
+    "params": {
+      "n_estimators": 2616,
+      "max_depth": 8,
+      "learning_rate": 0.020856,
+      "subsample": 0.686828,
+      "colsample_bytree": 0.490684,
+      "min_child_weight": 1.136981,
+      "reg_lambda": 1.204834,
+      "reg_alpha": 0.021322
+    },
+    "device": "cpu",
+    "train_threads": 20,
+    "inference_threads": 8
+  },
+  "cross_validation": {
+    "folds": 5,
+    "seed": 2026
+  },
+  "evaluation": {
+    "bootstrap_trials": 200,
+    "price_bands": [
+      0,
+      5000,
+      10000,
+      20000,
+      35000,
+      60000,
+      1000000000
+    ],
+    "top_n_makes": 15,
+    "prediction_interval_quantiles": [
+      0.1,
+      0.9
+    ]
+  },
+  "app": {
+    "title": "Car Value Prediction",
+    "max_batch_rows": 5000,
+    "top_models_per_make": 60
+  }
+}

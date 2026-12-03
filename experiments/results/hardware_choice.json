@@ -1,0 +1,22 @@
+{
+  "xgboost": {
+    "device": "cpu",
+    "threads": 20
+  },
+  "catboost": {
+    "device": "gpu",
+    "threads": 14
+  },
+  "lightgbm": {
+    "device": "cpu",
+    "threads": 14
+  },
+  "random_forest": {
+    "device": "cpu",
+    "threads": 14
+  },
+  "hist_gbm": {
+    "device": "cpu",
+    "threads": 8
+  }
+}

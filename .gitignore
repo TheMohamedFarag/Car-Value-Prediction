@@ -11,3 +11,13 @@ __pycache__/
 *.pyc
 .env
 .venv/
+# Member 4 additions
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+logs/logs.log*
+catboost_info/
+artifacts/models/
+
+# Experiment feature cache
+experiments/cache/

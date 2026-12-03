@@ -1,0 +1,23 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "physical_cores": 14,
+  "logical_cores": 20,
+  "ram_gb": 15.6,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 621.14, 8.9",
+  "driver_cuda_version": "not reported",
+  "python": "3.11.15",
+  "os": "Windows-10-10.0.26200-SP0",
+  "xgboost_built_with_cuda": true,
+  "xgboost_cuda_version": "12.9",
+  "catboost_gpu_devices": 1,
+  "lightgbm_gpu_build": false,
+  "cuml_available": false,
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  }
+}
