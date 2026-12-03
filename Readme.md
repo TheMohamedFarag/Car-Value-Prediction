@@ -122,6 +122,11 @@ requests in the collection.
 streamlit run streamlit_app.py
 ```
 
+Three pages: **Market insights** (prices in the data), **Model performance**
+(accuracy, model comparison, weak spots) and **Price check** (fair price, range
+and, given an asking price, a Good Deal / Fair Price / Overpriced verdict; the
+band is set in `design.json` -> `verdict`). The API accepts `asking_price` too.
+
 ## Docker
 
 ```powershell

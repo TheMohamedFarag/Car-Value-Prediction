@@ -14,7 +14,9 @@
     "robustness_csv": "src/resources/metrics/robustness_report.csv",
     "test_predictions_csv": "src/resources/predictions/best_model_test_predictions.csv",
     "figures_dir": "reports/figures",
-    "log_file": "logs.log"
+    "log_file": "logs.log",
+    "market_summary": "src/resources/metrics/market_summary.json",
+    "model_comparison": "src/resources/metrics/model_comparison.csv"
   },
   "logging": {
     "level": "INFO",
@@ -154,5 +156,37 @@
       "drive": "fwd",
       "type": "sedan"
     }
+  },
+  "verdict": {
+    "good_deal_below": 0.9,
+    "overpriced_above": 1.1,
+    "asking_column": "asking_price"
+  },
+  "market": {
+    "price_bins": [
+      0,
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      40000,
+      60000,
+      1000000
+    ],
+    "mileage_bins": [
+      0,
+      25000,
+      50000,
+      75000,
+      100000,
+      125000,
+      150000,
+      200000,
+      500000
+    ],
+    "top_makes": 15,
+    "min_group": 30
   }
 }

@@ -30,6 +30,8 @@ ADD run_app.py run_app.py
 ADD run.py run.py
 # extra for this project: the Streamlit dashboard and what it displays
 ADD streamlit_app.py streamlit_app.py
+ADD app_pages app_pages
+ADD .streamlit .streamlit
 ADD reports reports
 
 # run tests

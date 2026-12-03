@@ -225,6 +225,60 @@ def plot_cv_trials(cv_df: pd.DataFrame, boot: pd.DataFrame, out_dir: Path) -> Pa
     return _save(fig, "trials_r2.png", out_dir)
 
 
+# --------------------------------------------------------------------- market
+def build_market_summary(X: pd.DataFrame, y: pd.Series,
+                         config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Aggregate the training listings for the dashboard's market page.
+
+    Only grouped counts and medians are kept, so the app needs no raw data.
+
+    Args:
+        X: Cleaned training features.
+        y: Training prices.
+        config: Optional pre-loaded config.
+
+    Returns:
+        JSON-serialisable dict of chart tables.
+    """
+    cfg = (config or get_config())["market"]
+    df = X.copy()
+    df["price"] = np.asarray(y, dtype=float)
+    df["make"] = df["make"].astype(str).str.replace("_", " ")
+    floor = cfg["min_group"]
+
+    def medians(by: str, frame: pd.DataFrame = df) -> list[dict[str, Any]]:
+        g = frame.groupby(by, observed=True)["price"].agg(["size", "median"])
+        g = g[g["size"] >= floor].reset_index()
+        return [{by: (int(v) if by == "year" else str(v)), "listings": int(n),
+                 "median_price": float(m)}
+                for v, n, m in zip(g[by], g["size"], g["median"])]
+
+    def banded(column: str, edges: list[int], unit: str) -> list[dict[str, Any]]:
+        labels = [f"{a // 1000}-{b // 1000}k" if b < edges[-1] else f"{a // 1000}k+"
+                  for a, b in zip(edges[:-1], edges[1:])]
+        band = pd.cut(df[column], bins=edges, labels=labels, right=False)
+        g = df.groupby(band, observed=False)["price"].agg(["size", "median"])
+        return [{"band": f"{unit}{i}", "order": n, "listings": int(r["size"]),
+                 "median_price": float(r["median"]) if r["size"] else 0.0}
+                for n, (i, r) in enumerate(g.iterrows())]
+
+    top = df["make"].value_counts().head(cfg["top_makes"]).index
+    by_make_year = {m: medians("year", df[df["make"] == m]) for m in top}
+    return {
+        "listings": int(len(df)),
+        "median_price": float(df["price"].median()),
+        "median_mileage": float(df["mileage"].median()),
+        "median_year": int(df["year"].median()),
+        "price_bands": banded("price", cfg["price_bins"], "$"),
+        "mileage_bands": banded("mileage", cfg["mileage_bins"], ""),
+        "by_year": medians("year"),
+        "by_make": [r for r in medians("make") if r["make"] in set(top)],
+        "by_condition": medians("condition"),
+        "by_type": medians("type"),
+        "by_make_year": by_make_year,
+    }
+
+
 # --------------------------------------------------------------------- pipeline
 def run_evaluation() -> dict[str, Any]:
     """Full evaluation of ``best_model.pkl`` on the test split; writes report + figures.
@@ -274,6 +328,8 @@ def run_evaluation() -> dict[str, Any]:
     figs.append(plot_cv_trials(cv_df, boot, fig_dir))
 
     report["figures"] = [p.relative_to(PROJECT_ROOT).as_posix() for p in figs]
+    save_json(build_market_summary(data["X_train"], data["y_train"], cfg),
+              resolve_path("market_summary", cfg))
     pred_path = resolve_path("test_predictions_csv", cfg)
     pred_path.parent.mkdir(parents=True, exist_ok=True)
     frame[["y_true", "y_pred", "residual", "abs_error"]].to_csv(pred_path, index_label="row_index")

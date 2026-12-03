@@ -1,0 +1,10 @@
+# DEPI colour scheme, shared with the presentation.
+[theme]
+base = "light"
+primaryColor = "#047954"
+textColor = "#0D0D0D"
+linkColor = "#336EA8"
+chartCategoricalColors = ["#047954", "#336EA8", "#D7B119", "#0FAB7D"]
+
+[browser]
+gatherUsageStats = false

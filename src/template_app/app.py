@@ -4,7 +4,8 @@ Endpoints:
     GET  /            list of endpoints
     GET  /health      is the model loadable?
     GET  /model-info  model name, parameters and test metrics
-    POST /predict     one car (JSON object), a list of cars, or {"records": [...]}
+    POST /predict     one car (JSON object), a list of cars, or {"records": [...]};
+                      an optional asking_price adds a deal verdict
 
 The app only translates HTTP to :func:`src.main.predict.predict_price`; cleaning,
 validation and the model live in ``src/main``.
@@ -90,6 +91,11 @@ def create_app() -> Flask:
         predictions = [{"predicted_price": round(float(p)), "price_low": round(float(lo)),
                         "price_high": round(float(hi))}
                        for p, lo, hi in zip(result.price, result.low, result.high)]
+        if result.verdicts is not None:  # an asking_price was sent
+            for row, asking, verdict in zip(predictions, result.asking, result.verdicts):
+                if verdict:
+                    row.update(asking_price=round(float(asking)), verdict=verdict,
+                               difference=round(float(asking)) - row["predicted_price"])
         log.info("API /predict: %d record(s)", len(predictions))
         return jsonify({"predictions": predictions, "warnings": result.warnings})
 

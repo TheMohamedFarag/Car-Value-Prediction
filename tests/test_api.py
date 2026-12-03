@@ -60,3 +60,10 @@ def test_cli_parser() -> None:
 
     args = build_parser().parse_args(["predict", "--make", "ford", "--year", "2012"])
     assert args.make == "ford" and args.year == "2012" and args.csv is None
+
+
+def test_predict_with_asking_price(client: Any) -> None:
+    body = client.post("/predict", json={**CAR, "asking_price": 90000}).get_json()
+    row = body["predictions"][0]
+    assert row["verdict"] == "Overpriced" and row["difference"] > 0
+    assert "verdict" not in client.post("/predict", json=CAR).get_json()["predictions"][0]

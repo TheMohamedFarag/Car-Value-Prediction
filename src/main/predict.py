@@ -40,6 +40,8 @@ class PredictionResult:
     high: np.ndarray
     warnings: list[str] = field(default_factory=list)
     clean_input: pd.DataFrame | None = None
+    asking: np.ndarray | None = None
+    verdicts: list[str | None] | None = None
 
     def to_frame(self) -> pd.DataFrame:
         """Return the validated inputs with ``predicted_price, price_low, price_high``."""
@@ -47,6 +49,10 @@ class PredictionResult:
         df["predicted_price"] = self.price.round(0)
         df["price_low"] = self.low.round(0)
         df["price_high"] = self.high.round(0)
+        if self.verdicts is not None:
+            df["asking_price"] = self.asking
+            df["difference"] = (self.asking - self.price).round(0)
+            df["verdict"] = self.verdicts
         return df
 
 
@@ -189,12 +195,37 @@ def validate_input(records: RecordsLike, metadata: dict[str, Any] | None = None
     return clean, warnings
 
 
+def price_verdict(asking: float | None, predicted: float,
+                  config: dict[str, Any] | None = None) -> str | None:
+    """Compare an asking price with the model's fair price.
+
+    Args:
+        asking: Seller's asking price in dollars (``None`` or NaN if unknown).
+        predicted: Model's estimate in dollars.
+        config: Optional pre-loaded config.
+
+    Returns:
+        ``"Good Deal"``, ``"Fair Price"``, ``"Overpriced"``, or ``None`` when
+        either price is missing or not positive.
+    """
+    rules = (config or get_config())["verdict"]
+    if asking is None or not np.isfinite(asking) or asking <= 0 or predicted <= 0:
+        return None
+    ratio = asking / predicted
+    if ratio <= rules["good_deal_below"]:
+        return "Good Deal"
+    if ratio >= rules["overpriced_above"]:
+        return "Overpriced"
+    return "Fair Price"
+
+
 def predict_price(records: RecordsLike, model: BaseEstimator | None = None,
                   metadata: dict[str, Any] | None = None) -> PredictionResult:
     """Validate ``records`` and return predicted prices with a plausible range.
 
     Args:
-        records: Raw car specs (DataFrame / dict / list of dicts).
+        records: Raw car specs (DataFrame / dict / list of dicts). An optional
+            ``asking_price`` field adds a Good Deal / Fair Price / Overpriced verdict.
         model: Optional fitted model (default: ``load_model()``).
         metadata: Optional metadata (default: ``load_metadata()``).
 
@@ -203,9 +234,21 @@ def predict_price(records: RecordsLike, model: BaseEstimator | None = None,
     """
     model = model or load_model()
     meta = metadata or load_metadata()
-    clean, warnings = validate_input(records, meta)
+    frame = _to_frame(records)
+    column = get_config()["verdict"]["asking_column"]
+    asking = None
+    if column in frame.columns:  # used for the verdict, never as a model input
+        asking = pd.to_numeric(frame[column].astype("string").str.replace(r"[$,]", "", regex=True)
+                               .str.strip(), errors="coerce").to_numpy(dtype=float,
+                                                                       na_value=np.nan)
+        frame = frame.drop(columns=[column])
+    clean, warnings = validate_input(frame, meta)
     price = np.clip(np.asarray(model.predict(clean), dtype=float), 0, None)
     iv = meta.get("prediction_interval", {"low_ratio": 1.0, "high_ratio": 1.0})
-    return PredictionResult(price=price, low=price * iv["low_ratio"],
-                            high=price * iv["high_ratio"], warnings=warnings,
-                            clean_input=clean)
+    result = PredictionResult(price=price, low=price * iv["low_ratio"],
+                              high=price * iv["high_ratio"], warnings=warnings,
+                              clean_input=clean)
+    if asking is not None:
+        result.asking = asking
+        result.verdicts = [price_verdict(a, p) for a, p in zip(asking, price)]
+    return result
