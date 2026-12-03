@@ -1,7 +1,7 @@
 """Project-wide logging setup (replaces ``print``).
 
 All modules call ``get_logger(__name__)``. Records go to the console and to
-the file named by ``paths.log_file`` in ``design.json`` (``logs/logs.log``),
+the file named by ``paths.log_file`` in ``design.json`` (``logs.log``),
 with timestamp, level, module, function name and line number.
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ def _configure_root() -> None:
 
 
 def get_logger(name: str) -> logging.Logger:
-    """Return a logger that writes to ``logs/logs.log`` and the console.
+    """Return a logger that writes to ``logs.log`` and the console.
 
     Args:
         name: Usually ``__name__`` of the calling module.

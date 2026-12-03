@@ -21,5 +21,5 @@ artifacts/models/
 # Experiment feature cache
 experiments/cache/
 
-# Log file at the repository root
-logs.log*
+# Rotated copies of logs.log (the empty logs.log itself is tracked)
+logs.log.*

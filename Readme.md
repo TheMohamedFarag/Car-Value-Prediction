@@ -26,7 +26,7 @@ these scores are optimistic for unusual listings. See
 ├── tests              # test suite, test_all.sh, Postman collection
 ├── docker-compose.yml # Flask API and Streamlit services
 ├── Dockerfile         # image that installs, tests and runs the application
-├── logs.log           # written when the code runs (not in Git)
+├── logs.log           # log file, filled when the code runs
 ├── Readme.md
 ├── requirements.txt   # pip freeze of the application environment
 ├── run_app.py         # entry point of the Flask application
@@ -143,7 +143,9 @@ python -m pytest -q
 ```
 
 Every module logs to `logs.log` with time, level, module, function and line
-number. All settings live in `src/conf/design.json`; `src/conf/config.py` reads
+number. `logs.log` is committed empty; after cloning, run
+`git update-index --skip-worktree logs.log` so your local log entries never show
+as changes. All settings live in `src/conf/design.json`; `src/conf/config.py` reads
 them (`get_default("NUM_FOLDS")`, `get_default("SCORING")`).
 
 ## Version control
