@@ -7,9 +7,8 @@
 logs/
 data/
 notebooks/
-tests/
-artifacts/splits/
 artifacts/predictions/
 artifacts/models.zip
 artifacts/models/
 experiments/
+logs.log*

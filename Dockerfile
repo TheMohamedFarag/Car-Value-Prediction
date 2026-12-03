@@ -1,33 +1,45 @@
-# Car Value Prediction - Streamlit app image (CPU inference).
-# Build:  docker build -t car-value-app .
-# Run:    docker run --rm -p 8501:8501 car-value-app   ->  http://localhost:8501
-FROM python:3.11-slim
+# Car Value Prediction - follows the lecture's Dockerfile (Session 8, "Docker").
+#   docker build -t car-value-app .
+#   docker run --rm -p 5000:5000 car-value-app
+#
+# Differences from the slide, needed for it to build today:
+#   * ubuntu:24.04 instead of ubuntu:latest, so the pinned package versions exist
+#   * packages go into a virtual environment (Ubuntu now refuses system-wide pip)
+FROM ubuntu:24.04
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+  && apt-get upgrade -y \
+  && apt-get install -y python3-pip python3-dev python3-venv libgomp1 \
+  && python3 -m venv /venv \
+  && /venv/bin/pip install --upgrade pip
 
-# libgomp1: OpenMP runtime needed by XGBoost / LightGBM / CatBoost
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
+ENV PATH="/venv/bin:$PATH" \
+    CVP_API_HOST=0.0.0.0 \
+    PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
 
-# Only what the app needs at runtime (training data stays out of the image)
-COPY src/ ./src/
-COPY streamlit_app.py .
-COPY reports/ ./reports/
-COPY artifacts/metrics/ ./artifacts/metrics/
+COPY requirements.txt requirements.txt
 
-# Run as a non-root user
-RUN useradd --create-home appuser && mkdir -p logs && chown -R appuser /app
-USER appuser
+RUN pip install --requirement requirements.txt
 
-EXPOSE 8501
-HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')" || exit 1
+ADD src src
+ADD tests tests
+ADD run_app.py run_app.py
+ADD run.py run.py
+# extra for this project: the Streamlit dashboard and what it displays
+ADD streamlit_app.py streamlit_app.py
+ADD reports reports
+ADD artifacts/metrics artifacts/metrics
+# the data split is only needed by the tests, and removed after them
+ADD artifacts/splits artifacts/splits
 
-CMD ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+# run tests
+RUN sed -i 's/\r$//' tests/test_all.sh \
+  && chmod +x tests/test_all.sh \
+  && tests/test_all.sh \
+  && rm -r tests artifacts/splits
+
+EXPOSE 5000 8501
+CMD ["python3", "-u", "run_app.py"]

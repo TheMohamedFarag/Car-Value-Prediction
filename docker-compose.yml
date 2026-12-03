@@ -1,0 +1,19 @@
+# docker compose up --build
+#   Flask API  -> http://localhost:5000
+#   Streamlit  -> http://localhost:8501
+services:
+  api:
+    build: .
+    image: car-value-app
+    ports:
+      - "5000:5000"
+
+  streamlit:
+    image: car-value-app
+    pull_policy: never
+    depends_on:
+      - api
+    command: ["python3", "-m", "streamlit", "run", "streamlit_app.py",
+              "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    ports:
+      - "8501:8501"
