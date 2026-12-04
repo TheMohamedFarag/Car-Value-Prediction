@@ -1,7 +1,7 @@
 # Stage 1: Cleaning, Cross-Column Imputation, Feature Engineering & Ridge Baseline
 
 ## Overview
-Prepares the car-price dataset (`cleaned_cars.csv`, 182,801 rows, 13 columns; `data_source` is dropped, leaving 12) for modeling. The dataset is split into training (80%) and test (20%) sets with `random_state=42` **before** any stateful transformer or encoder is fitted, which is the anti-leakage rule for the whole project.
+Prepares the car-price dataset (`cleaned_cars.csv`, 163,736 rows, 13 columns; `data_source` is dropped, leaving 12) for modeling. The dataset is split into training (80%) and test (20%) sets with `random_state=42` **before** any stateful transformer or encoder is fitted, which is the anti-leakage rule for the whole project.
 
 ## What is implemented
 1. **Discovery & basic cleaning** (`locate_dataset`, `basic_clean`)

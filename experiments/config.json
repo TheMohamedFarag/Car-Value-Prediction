@@ -1,0 +1,37 @@
+{
+  "n_folds": 5,
+  "selection_seed": 42,
+  "confirmation_seed": 2026,
+  "algorithms": ["linear", "ridge", "lasso", "random_forest", "xgboost", "lightgbm", "catboost", "hist_gbm"],
+  "defaults": {
+    "linear": {},
+    "ridge": {"alpha": 1.0},
+    "lasso": {},
+    "random_forest": {"n_estimators": 100, "min_samples_leaf": 2, "max_features": 0.4, "max_samples": 0.6},
+    "xgboost": {"n_estimators": 800, "max_depth": 8, "learning_rate": 0.05, "subsample": 0.9, "colsample_bytree": 0.7},
+    "lightgbm": {"n_estimators": 1000, "num_leaves": 127, "learning_rate": 0.05, "subsample": 0.9, "colsample_bytree": 0.8},
+    "catboost": {"iterations": 1500, "depth": 8, "learning_rate": 0.08, "l2_leaf_reg": 3.0},
+    "hist_gbm": {"max_iter": 500, "learning_rate": 0.08, "max_leaf_nodes": 127}
+  },
+  "tuning": {
+    "ridge": {"grid_alpha": [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0]},
+    "lasso": {"grid_alpha_log": [1e-6, 3e-6, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3], "grid_alpha_raw": [0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]},
+    "random_forest": {"trials": 15, "timeout_s": 1500, "space": {
+      "n_estimators": ["int", 150, 500], "max_depth": ["int", 16, 40], "min_samples_leaf": ["int_log", 1, 10],
+      "max_features": ["float", 0.15, 0.8], "max_samples": ["float", 0.5, 0.95]}},
+    "xgboost": {"trials": 40, "timeout_s": 1500, "space": {
+      "n_estimators": ["int_log", 600, 3000], "max_depth": ["int", 5, 12], "learning_rate": ["float_log", 0.01, 0.12],
+      "subsample": ["float", 0.6, 1.0], "colsample_bytree": ["float", 0.4, 1.0], "min_child_weight": ["float_log", 1, 20],
+      "reg_lambda": ["float_log", 0.1, 20], "reg_alpha": ["float_log", 0.001, 10]}},
+    "lightgbm": {"trials": 40, "timeout_s": 2100, "space": {
+      "n_estimators": ["int_log", 600, 3000], "num_leaves": ["int_log", 31, 511], "learning_rate": ["float_log", 0.01, 0.12],
+      "min_child_samples": ["int_log", 5, 100], "subsample": ["float", 0.6, 1.0], "colsample_bytree": ["float", 0.4, 1.0],
+      "reg_lambda": ["float_log", 0.001, 20], "reg_alpha": ["float_log", 0.001, 10], "cat_smooth": ["float_log", 1, 50]}},
+    "catboost": {"trials": 40, "timeout_s": 1500, "space": {
+      "iterations": ["int_log", 800, 6000], "depth": ["int", 6, 10], "learning_rate": ["float_log", 0.02, 0.2],
+      "l2_leaf_reg": ["float_log", 1, 20], "random_strength": ["float", 0.0, 2.0], "bagging_temperature": ["float", 0.0, 1.0]}},
+    "hist_gbm": {"trials": 20, "timeout_s": 600, "space": {
+      "max_iter": ["int_log", 300, 1500], "learning_rate": ["float_log", 0.02, 0.2], "max_leaf_nodes": ["int_log", 31, 511],
+      "min_samples_leaf": ["int_log", 5, 100], "l2_regularization": ["float_log", 0.001, 10]}}
+  }
+}

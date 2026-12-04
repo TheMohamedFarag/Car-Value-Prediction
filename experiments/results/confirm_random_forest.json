@@ -1,0 +1,43 @@
+{
+  "algorithm": "random_forest",
+  "device": "cpu",
+  "threads": 14,
+  "variant": {
+    "target": "raw",
+    "encoder": {
+      "encoding": "onehot",
+      "target_encode": true
+    }
+  },
+  "params": {
+    "n_estimators": 490,
+    "max_depth": 36,
+    "min_samples_leaf": 1,
+    "max_features": 0.2681862286846154,
+    "max_samples": 0.5825320294340453
+  },
+  "r2_mean": 0.8222902061245969,
+  "r2_std": 0.004936378325168624,
+  "mae_mean": 2959.623656694966,
+  "mae_std": 18.434931605631746,
+  "rmse_mean": 5943.993456421238,
+  "rmse_std": 132.58435162679524,
+  "fit_s_mean": 47.5197409800021,
+  "fit_s_std": 1.0581202815159283,
+  "predict_s_mean": 0.8858922599931247,
+  "predict_s_std": 0.06772387629379503,
+  "train_r2_mean": 0.9457423313147872,
+  "train_r2_std": 0.0009259982078167566,
+  "train_mae_mean": 1659.829751559983,
+  "train_mae_std": 3.394252636775572,
+  "train_rmse_mean": 3284.826460028162,
+  "train_rmse_std": 25.29607253804428,
+  "oof_r2": 0.8222710244425049,
+  "oof_mae": 2959.623443996543,
+  "oof_rmse": 5945.470263771136,
+  "r2_gap": 0.12345212519019033,
+  "model_size_mb": 608.128701,
+  "load_s": 15.664482499996666,
+  "latency_1_ms": 111.36080000142101,
+  "latency_1000_ms": 194.97779999801423
+}

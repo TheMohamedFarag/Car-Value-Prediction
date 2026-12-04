@@ -27,7 +27,7 @@
 - **42** unique standardized makes and **3,817** normalized models.
 - All prices within `$1,000` to `$285,000`.
 - Valid `year` (`1990`–`2026`) and `mileage` (`10`–`400,000` miles) values only.
-- **Final dataset shape:** `(159,627, 13)` (`135,827` noisy, duplicate, or domain-invalid rows removed).
+- **Final dataset shape:** `(163,736, 13)` (`131,718` noisy, duplicate, or domain-invalid rows removed).
 
 ## EDA Findings
 - **Price Distribution:** Strongly right-skewed, confirming that a log transformation (`log1p`) benefits regression modeling.

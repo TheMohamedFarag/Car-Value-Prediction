@@ -1,0 +1,256 @@
+{
+  "generated_from": [
+    "data\\processed\\cleaned_cars.csv",
+    "src\\resources\\metrics\\evaluation_report.json",
+    "src\\resources\\model_metadata.json"
+  ],
+  "dataset": {
+    "raw_rows": 295454,
+    "rows": 163736,
+    "columns": 13,
+    "missing": 0,
+    "price_skew": 4.75,
+    "price_median": 10999,
+    "condition_unknown_pct": 38,
+    "makes": 42,
+    "models": 3709
+  },
+  "model": {
+    "r2": 0.868,
+    "mae": 2598,
+    "median_ae": 1570,
+    "mape": 26.4,
+    "ci_low": 0.844,
+    "ci_high": 0.887,
+    "n_test": 32744,
+    "n_train": 130974,
+    "trees": 2616,
+    "depth": 8,
+    "size_mb": 25,
+    "fit_s": 22,
+    "cv_r2": {
+      "xgboost": 0.858,
+      "lightgbm": 0.854,
+      "catboost": 0.848
+    },
+    "weakest_band": {
+      "band": "$60k+",
+      "n": 416,
+      "mae": 17142
+    },
+    "band_mae": [
+      1781,
+      1718,
+      2326,
+      3428,
+      6004,
+      17142
+    ],
+    "band_labels": [
+      "$0k-5k",
+      "$5k-10k",
+      "$10k-20k",
+      "$20k-35k",
+      "$35k-60k",
+      "$60k+"
+    ]
+  },
+  "live_prediction": {
+    "price": 15389,
+    "low": 10295,
+    "high": 20216,
+    "warnings": []
+  },
+  "tests_collected": 43,
+  "deck_checks": [
+    {
+      "figure": "raw rows",
+      "value": "295,454",
+      "in_deck": true
+    },
+    {
+      "figure": "cleaned rows",
+      "value": "163,736",
+      "in_deck": true
+    },
+    {
+      "figure": "column count",
+      "value": "13 columns",
+      "in_deck": true
+    },
+    {
+      "figure": "missing values",
+      "value": "no missing values",
+      "in_deck": true
+    },
+    {
+      "figure": "price skew",
+      "value": "4.75",
+      "in_deck": true
+    },
+    {
+      "figure": "median price",
+      "value": "$10,999",
+      "in_deck": true
+    },
+    {
+      "figure": "condition unknown",
+      "value": "38%",
+      "in_deck": true
+    },
+    {
+      "figure": "holdout rows",
+      "value": "32,744",
+      "in_deck": true
+    },
+    {
+      "figure": "r2",
+      "value": "0.868",
+      "in_deck": true
+    },
+    {
+      "figure": "mae",
+      "value": "$2,598",
+      "in_deck": true
+    },
+    {
+      "figure": "median ae",
+      "value": "$1,570",
+      "in_deck": true
+    },
+    {
+      "figure": "r2 interval",
+      "value": "0.844 to 0.887",
+      "in_deck": true
+    },
+    {
+      "figure": "trees",
+      "value": "2,616 trees",
+      "in_deck": true
+    },
+    {
+      "figure": "depth",
+      "value": "depth 8",
+      "in_deck": true
+    },
+    {
+      "figure": "model size",
+      "value": "25 MB",
+      "in_deck": true
+    },
+    {
+      "figure": "fit time",
+      "value": "22 s",
+      "in_deck": true
+    },
+    {
+      "figure": "weak band rows",
+      "value": "416 of 32,744",
+      "in_deck": true
+    },
+    {
+      "figure": "weak band error",
+      "value": "$17,142",
+      "in_deck": true
+    },
+    {
+      "figure": "xgboost cv",
+      "value": "0.858",
+      "in_deck": true
+    },
+    {
+      "figure": "lightgbm cv",
+      "value": "0.854",
+      "in_deck": true
+    },
+    {
+      "figure": "catboost cv",
+      "value": "0.848",
+      "in_deck": true
+    },
+    {
+      "figure": "live price",
+      "value": "$15,389",
+      "in_deck": true
+    },
+    {
+      "figure": "live low",
+      "value": "$10,295",
+      "in_deck": true
+    },
+    {
+      "figure": "live high",
+      "value": "$20,216",
+      "in_deck": true
+    },
+    {
+      "figure": "test count",
+      "value": "43/43",
+      "in_deck": true
+    }
+  ],
+  "template_checks": [
+    {
+      "rule": "font matches template",
+      "passed": true,
+      "detail": "heading=Arial body=Arial; template uses Arial"
+    },
+    {
+      "rule": "palette from template",
+      "passed": true,
+      "detail": "accent=#047954 accent2=#0fab7d of ['#047954', '#0fab7d', '#336ea8', '#d7b119']"
+    },
+    {
+      "rule": "no colour outside palette",
+      "passed": true,
+      "detail": "theme colours ['#047954', '#0d0d0d', '#0fab7d', '#5e6b66', '#f1f7f4', '#ffffff']"
+    },
+    {
+      "rule": "frame on every slide",
+      "passed": true,
+      "detail": "texture=decks/assets/template-frame.png; 10/10 slides carry a page frame"
+    },
+    {
+      "rule": "frame files exist",
+      "passed": true,
+      "detail": "11/11 frames written"
+    },
+    {
+      "rule": "template artwork in the frame",
+      "passed": true,
+      "detail": "size=(1920, 1080) depi ink=9783 mcit ink=3055 date chip=(24, 105, 166)"
+    },
+    {
+      "rule": "page number on every slide",
+      "passed": true,
+      "detail": "cover has no number; numbered frames 10/10"
+    },
+    {
+      "rule": "ten required slides in order",
+      "passed": true,
+      "detail": "10 slides: ['cover', 'columns', 'image', 'table', 'split', 'features', 'metric', 'timeline', 'team', 'closing']"
+    },
+    {
+      "rule": "no repeated layout",
+      "passed": true,
+      "detail": "10 distinct layouts"
+    },
+    {
+      "rule": "every slide has speaker notes",
+      "passed": true,
+      "detail": "10/10 slides noted"
+    },
+    {
+      "rule": "english only",
+      "passed": true,
+      "detail": "0 Arabic characters in the deck"
+    },
+    {
+      "rule": "text fits the layouts",
+      "passed": true,
+      "detail": "no field above its length budget"
+    }
+  ],
+  "wireframe": "decks\\assets\\wireframe-app.png",
+  "frame": "decks\\assets\\template-frame.png"
+}

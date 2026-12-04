@@ -11,3 +11,16 @@ __pycache__/
 *.pyc
 .env
 .venv/
+# Member 4 additions
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+# output folder of the earlier stage scripts (src/05-07)
+artifacts/
+
+# Experiment feature cache
+experiments/cache/
+
+# Rotated copies of logs.log (the empty logs.log itself is tracked)
+logs.log.*

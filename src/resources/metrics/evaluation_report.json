@@ -1,0 +1,520 @@
+{
+  "model": "xgboost",
+  "test_metrics": {
+    "mae": 2658.6099303884203,
+    "rmse": 5235.4746441638745,
+    "r2": 0.8620430902924258,
+    "median_ae": 1585.700439453125,
+    "mape_pct": 27.10552265369609,
+    "n": 32744
+  },
+  "bootstrap": {
+    "mae": {
+      "mean": 2658.727941819639,
+      "std": 28.276812403220514,
+      "ci_low": 2606.5298872917406,
+      "ci_high": 2715.603393035316
+    },
+    "rmse": {
+      "mean": 5249.943931875359,
+      "std": 244.9920956047316,
+      "ci_low": 4810.53642403319,
+      "ci_high": 5782.727014834754
+    },
+    "r2": {
+      "mean": 0.8608704078969699,
+      "std": 0.01106384536154515,
+      "ci_low": 0.8379829041070351,
+      "ci_high": 0.8807291374982846
+    }
+  },
+  "by_price_band": [
+    {
+      "price_band": "$0k-5k",
+      "n": 6080,
+      "mae": 1840.49,
+      "rmse": 3305.19,
+      "bias": 1412.33,
+      "median_pct_error": 33.89
+    },
+    {
+      "price_band": "$5k-10k",
+      "n": 9151,
+      "mae": 1779.42,
+      "rmse": 3130.01,
+      "bias": 593.41,
+      "median_pct_error": 16.45
+    },
+    {
+      "price_band": "$10k-20k",
+      "n": 10286,
+      "mae": 2362.06,
+      "rmse": 3440.37,
+      "bias": -2.41,
+      "median_pct_error": 11.89
+    },
+    {
+      "price_band": "$20k-35k",
+      "n": 5219,
+      "mae": 3517.32,
+      "rmse": 5178.15,
+      "bias": -805.14,
+      "median_pct_error": 9.71
+    },
+    {
+      "price_band": "$35k-60k",
+      "n": 1592,
+      "mae": 6183.05,
+      "rmse": 8712.66,
+      "bias": -3004.13,
+      "median_pct_error": 10.27
+    },
+    {
+      "price_band": "$60k+",
+      "n": 416,
+      "mae": 17027.33,
+      "rmse": 29373.02,
+      "bias": -9216.25,
+      "median_pct_error": 12.18
+    }
+  ],
+  "by_year_bucket": [
+    {
+      "year_bucket": "<1995",
+      "n": 359,
+      "mae": 5175.03,
+      "rmse": 12348.44,
+      "bias": 231.81,
+      "median_pct_error": 37.3
+    },
+    {
+      "year_bucket": "1995-04",
+      "n": 3086,
+      "mae": 2966.42,
+      "rmse": 6361.14,
+      "bias": 84.79,
+      "median_pct_error": 28.93
+    },
+    {
+      "year_bucket": "2005-09",
+      "n": 4422,
+      "mae": 2247.94,
+      "rmse": 5180.42,
+      "bias": 111.77,
+      "median_pct_error": 22.94
+    },
+    {
+      "year_bucket": "2010-14",
+      "n": 7831,
+      "mae": 2104.94,
+      "rmse": 3974.01,
+      "bias": 68.2,
+      "median_pct_error": 16.95
+    },
+    {
+      "year_bucket": "2015-19",
+      "n": 10729,
+      "mae": 2474.33,
+      "rmse": 4126.14,
+      "bias": -31.44,
+      "median_pct_error": 12.56
+    },
+    {
+      "year_bucket": "2020+",
+      "n": 6317,
+      "mae": 3652.06,
+      "rmse": 6809.32,
+      "bias": 21.85,
+      "median_pct_error": 8.96
+    }
+  ],
+  "by_make_top": [
+    {
+      "make": "ford",
+      "n": 5083,
+      "mae": 3095.38,
+      "rmse": 5014.68,
+      "bias": -42.41,
+      "median_pct_error": 16.26
+    },
+    {
+      "make": "chevrolet",
+      "n": 3623,
+      "mae": 2884.1,
+      "rmse": 4621.05,
+      "bias": 153.72,
+      "median_pct_error": 16.32
+    },
+    {
+      "make": "toyota",
+      "n": 3147,
+      "mae": 2253.54,
+      "rmse": 3669.94,
+      "bias": 109.46,
+      "median_pct_error": 12.25
+    },
+    {
+      "make": "honda",
+      "n": 1985,
+      "mae": 1797.96,
+      "rmse": 2679.13,
+      "bias": 2.87,
+      "median_pct_error": 12.8
+    },
+    {
+      "make": "nissan",
+      "n": 1734,
+      "mae": 1830.26,
+      "rmse": 3463.42,
+      "bias": 37.94,
+      "median_pct_error": 15.79
+    },
+    {
+      "make": "jeep",
+      "n": 1639,
+      "mae": 2202.41,
+      "rmse": 3141.48,
+      "bias": 122.33,
+      "median_pct_error": 14.16
+    },
+    {
+      "make": "ram",
+      "n": 1385,
+      "mae": 3536.05,
+      "rmse": 5258.85,
+      "bias": 26.14,
+      "median_pct_error": 13.23
+    },
+    {
+      "make": "subaru",
+      "n": 1354,
+      "mae": 1678.05,
+      "rmse": 2393.74,
+      "bias": -1.35,
+      "median_pct_error": 11.26
+    },
+    {
+      "make": "bmw",
+      "n": 1159,
+      "mae": 2413.53,
+      "rmse": 3861.74,
+      "bias": 57.45,
+      "median_pct_error": 13.27
+    },
+    {
+      "make": "mercedes-benz",
+      "n": 1112,
+      "mae": 3369.38,
+      "rmse": 6947.09,
+      "bias": -228.11,
+      "median_pct_error": 15.31
+    },
+    {
+      "make": "gmc",
+      "n": 1109,
+      "mae": 3335.08,
+      "rmse": 5017.26,
+      "bias": 199.05,
+      "median_pct_error": 15.49
+    },
+    {
+      "make": "unknown",
+      "n": 978,
+      "mae": 7883.48,
+      "rmse": 16870.24,
+      "bias": 133.97,
+      "median_pct_error": 26.04
+    },
+    {
+      "make": "dodge",
+      "n": 834,
+      "mae": 2437.34,
+      "rmse": 3877.28,
+      "bias": -27.18,
+      "median_pct_error": 17.95
+    },
+    {
+      "make": "hyundai",
+      "n": 829,
+      "mae": 1477.69,
+      "rmse": 1998.76,
+      "bias": 111.36,
+      "median_pct_error": 15.49
+    },
+    {
+      "make": "kia",
+      "n": 749,
+      "mae": 1571.59,
+      "rmse": 2237.61,
+      "bias": -67.18,
+      "median_pct_error": 13.13
+    }
+  ],
+  "worst_predictions": [
+    {
+      "make": "unknown",
+      "model": "other",
+      "year": 2006,
+      "mileage": 124477,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 239475.0,
+      "y_pred": 20440.78515625,
+      "abs_error": 219034.21484375
+    },
+    {
+      "make": "unknown",
+      "model": "other",
+      "year": 2003,
+      "mileage": 116295,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 219500.0,
+      "y_pred": 27891.576171875,
+      "abs_error": 191608.423828125
+    },
+    {
+      "make": "acura",
+      "model": "nsx",
+      "year": 1991,
+      "mileage": 113270,
+      "condition": "like new",
+      "title_status": "salvage",
+      "y_true": 200000.0,
+      "y_pred": 45957.66796875,
+      "abs_error": 154042.33203125
+    },
+    {
+      "make": "unknown",
+      "model": "other",
+      "year": 2021,
+      "mileage": 21342,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 265991.0,
+      "y_pred": 141645.0,
+      "abs_error": 124346.0
+    },
+    {
+      "make": "porsche",
+      "model": "other",
+      "year": 2022,
+      "mileage": 5400,
+      "condition": "like new",
+      "title_status": "clean",
+      "y_true": 260000.0,
+      "y_pred": 137110.5625,
+      "abs_error": 122889.4375
+    },
+    {
+      "make": "ferrari",
+      "model": "other",
+      "year": 2010,
+      "mileage": 19023,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 99995.0,
+      "y_pred": 192592.1875,
+      "abs_error": 92597.1875
+    },
+    {
+      "make": "unknown",
+      "model": "other",
+      "year": 2005,
+      "mileage": 30351,
+      "condition": "good",
+      "title_status": "clean",
+      "y_true": 119500.0,
+      "y_pred": 31597.453125,
+      "abs_error": 87902.546875
+    },
+    {
+      "make": "unknown",
+      "model": "lamborghini gallardo",
+      "year": 2008,
+      "mileage": 17000,
+      "condition": "excellent",
+      "title_status": "clean",
+      "y_true": 99991.0,
+      "y_pred": 187461.34375,
+      "abs_error": 87470.34375
+    },
+    {
+      "make": "unknown",
+      "model": "workhorse",
+      "year": 2000,
+      "mileage": 28266,
+      "condition": "excellent",
+      "title_status": "clean",
+      "y_true": 6200.0,
+      "y_pred": 91859.0234375,
+      "abs_error": 85659.0234375
+    },
+    {
+      "make": "chevrolet",
+      "model": "other",
+      "year": 1999,
+      "mileage": 74716,
+      "condition": "excellent",
+      "title_status": "clean",
+      "y_true": 88888.0,
+      "y_pred": 9615.4482421875,
+      "abs_error": 79272.5517578125
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "other",
+      "year": 2025,
+      "mileage": 13138,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 146082.0,
+      "y_pred": 67992.890625,
+      "abs_error": 78089.109375
+    },
+    {
+      "make": "toyota",
+      "model": "supra",
+      "year": 1992,
+      "mileage": 41352,
+      "condition": "unknown",
+      "title_status": "clean",
+      "y_true": 29995.0,
+      "y_pred": 107920.0234375,
+      "abs_error": 77925.0234375
+    },
+    {
+      "make": "unknown",
+      "model": "other",
+      "year": 2013,
+      "mileage": 9569,
+      "condition": "excellent",
+      "title_status": "clean",
+      "y_true": 129991.0,
+      "y_pred": 54643.15234375,
+      "abs_error": 75347.84765625
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "other",
+      "year": 2025,
+      "mileage": 2596,
+      "condition": "like new",
+      "title_status": "clean",
+      "y_true": 210000.0,
+      "y_pred": 134683.203125,
+      "abs_error": 75316.796875
+    },
+    {
+      "make": "unknown",
+      "model": "western star",
+      "year": 2026,
+      "mileage": 2877,
+      "condition": "fair",
+      "title_status": "clean",
+      "y_true": 232000.0,
+      "y_pred": 157661.140625,
+      "abs_error": 74338.859375
+    }
+  ],
+  "figures": [
+    "reports/figures/pred_vs_actual.png",
+    "reports/figures/residuals.png",
+    "reports/figures/error_by_price_band.png",
+    "reports/figures/error_by_year.png",
+    "reports/figures/error_by_make.png",
+    "reports/figures/feature_importance.png",
+    "reports/figures/trials_r2.png"
+  ],
+  "feature_importance": {
+    "te_make_model": 0.13199,
+    "base_model": 0.09294,
+    "mileage": 0.08252,
+    "log_mileage": 0.07605,
+    "year": 0.07147,
+    "car_age": 0.06648,
+    "fuel": 0.0456,
+    "te_model_text": 0.03868,
+    "make": 0.03195,
+    "te_base_model": 0.02969,
+    "is_turbo_or_performance": 0.02691,
+    "mileage_ratio_to_year_avg": 0.02235,
+    "cylinders_num": 0.02057,
+    "miles_per_year": 0.01954,
+    "cylinders": 0.01805,
+    "type": 0.01703,
+    "base_model_freq": 0.01423,
+    "title_status": 0.01406,
+    "make_freq": 0.01381,
+    "condition": 0.01298
+  },
+  "cv_trials": {
+    "folds": [
+      {
+        "fold": 1,
+        "r2": 0.8630124786165936,
+        "mae": 2678.190643169507,
+        "rmse": 5223.387274513539,
+        "train_r2": 0.9401356191627598,
+        "train_mae": 2088.303384319042,
+        "train_rmse": 3449.9677828216263
+      },
+      {
+        "fold": 2,
+        "r2": 0.8438960273856637,
+        "mae": 2697.3567120834214,
+        "rmse": 5428.00205666855,
+        "train_r2": 0.9402405239700874,
+        "train_mae": 2087.287853811839,
+        "train_rmse": 3469.4275858411766
+      },
+      {
+        "fold": 3,
+        "r2": 0.8563692895438131,
+        "mae": 2732.778336660287,
+        "rmse": 5329.077009883336,
+        "train_r2": 0.9391686814059114,
+        "train_mae": 2085.842571938611,
+        "train_rmse": 3480.879931589184
+      },
+      {
+        "fold": 4,
+        "r2": 0.8482935017686858,
+        "mae": 2702.188023494714,
+        "rmse": 5529.888068250612,
+        "train_r2": 0.9416737827242276,
+        "train_mae": 2077.150912608428,
+        "train_rmse": 3400.1995822412046
+      },
+      {
+        "fold": 5,
+        "r2": 0.8493545583987914,
+        "mae": 2744.6036316996233,
+        "rmse": 5587.159744103376,
+        "train_r2": 0.9375085699073041,
+        "train_mae": 2089.724637915474,
+        "train_rmse": 3506.9492582128664
+      }
+    ],
+    "summary": {
+      "mae": {
+        "mean": 2711.0234694215105,
+        "std": 27.128128334622513,
+        "ci_low": 2680.1072500608984,
+        "ci_high": 2743.42110219569
+      },
+      "rmse": {
+        "mean": 5419.502830683883,
+        "std": 147.48230281275215,
+        "ci_low": 5233.956248050518,
+        "ci_high": 5581.4325765181
+      },
+      "r2": {
+        "mean": 0.8521851711427095,
+        "std": 0.007526699096818548,
+        "ci_low": 0.8443357748239659,
+        "ci_high": 0.8623481597093156
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "catboost": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "catboost",
+        "target_encode": true,
+        "raw_model": false
+      }
+    },
+    "name": "catboost|raw|te",
+    "r2": 0.8433357791848805,
+    "mae": 2842.4099472585713,
+    "rmse": 5581.142920254528
+  },
+  "hist_gbm": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "ordinal",
+        "target_encode": true
+      }
+    },
+    "name": "ordinal|raw|te",
+    "r2": 0.8425602814032015,
+    "mae": 2805.8715593368515,
+    "rmse": 5594.572374223348
+  },
+  "lasso": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "onehot_scaled",
+        "target_encode": true,
+        "interactions": true
+      }
+    },
+    "name": "onehot_scaled|raw|te|interact",
+    "r2": 0.7286060481653591,
+    "mae": 3919.432485757032,
+    "rmse": 7344.330659778639
+  },
+  "lightgbm": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "native",
+        "target_encode": true
+      }
+    },
+    "name": "native|raw|te",
+    "r2": 0.8487590457947347,
+    "mae": 2720.8215377587726,
+    "rmse": 5483.016154344273
+  },
+  "linear": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "onehot_scaled",
+        "target_encode": true,
+        "interactions": true
+      }
+    },
+    "name": "onehot_scaled|raw|te|interact",
+    "r2": 0.7322969149331959,
+    "mae": 3890.562325673646,
+    "rmse": 7294.1564278805545
+  },
+  "random_forest": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "onehot",
+        "target_encode": true
+      }
+    },
+    "name": "onehot|raw|te",
+    "r2": 0.818241172952135,
+    "mae": 3005.954313659716,
+    "rmse": 6009.08298747021
+  },
+  "ridge": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "onehot_scaled",
+        "target_encode": true,
+        "interactions": true
+      }
+    },
+    "name": "onehot_scaled|raw|te|interact",
+    "r2": 0.7326308949849331,
+    "mae": 3889.5450542927406,
+    "rmse": 7289.639871982763
+  },
+  "xgboost": {
+    "variant": {
+      "target": "raw",
+      "encoder": {
+        "encoding": "native",
+        "target_encode": true
+      }
+    },
+    "name": "native|raw|te",
+    "r2": 0.8542889269933382,
+    "mae": 2691.7603864956545,
+    "rmse": 5381.113809102722
+  }
+}
