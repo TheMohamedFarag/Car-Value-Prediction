@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "title": "Used-Car Price Intelligence",
+  "theme": {
+    "background": "#ffffff",
+    "surface": "#f1f7f4",
+    "text": "#0d0d0d",
+    "muted": "#5e6b66",
+    "accent": "#047954",
+    "accent2": "#0fab7d",
+    "font": "Arial",
+    "heading": "Arial",
+    "style": "plain",
+    "texture": "decks/assets/template-frame.png"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "background": "decks/assets/slide-01.png",
+      "kicker": "Digital Egypt Pioneers Initiative 2026",
+      "title": "Used-Car Price Intelligence",
+      "subtitle": "[Your Name]  ·  3 December 2026",
+      "notes": "Good morning. This is the DEPI final project: a model that prices a used car from eleven listing fields, wrapped in a dashboard and an API. The title, presenter and date are set in the template's cover area; the frame at the top and bottom of every slide is the one from the DEPI template file."
+    },
+    {
+      "layout": "columns",
+      "background": "decks/assets/slide-02.png",
+      "kicker": "01 · Project idea",
+      "title": "Sellers overprice, buyers overpay, nobody has a benchmark",
+      "columns": [
+        {
+          "title": "The problem",
+          "body": "Two listings of the same year and mileage sit thousands of dollars apart. A seller who prices high holds stock; a buyer with no benchmark overpays."
+        },
+        {
+          "title": "The solution",
+          "body": "One XGBoost model reads eleven listing fields and returns a price with an 80% band in under three seconds, then reads the gap to the asking price as a verdict."
+        },
+        {
+          "title": "Unique value",
+          "body": "It judges the deal, not just the car: a range instead of one number, the same answer for every reviewer, and 0.868 R² on 32,744 unseen listings."
+        }
+      ],
+      "notes": "Lead with the loss, not the model. Pricing today is asymmetric: the seller has the car, the buyer has no reference point, so every negotiation starts from the listing price. The value proposition is that the app gives both sides the same benchmark and a range that reflects model uncertainty. Baseline comparison is the median price of the segment, which the model beats by a wide margin in the evaluation report."
+    },
+    {
+      "layout": "image",
+      "background": "decks/assets/slide-03.png",
+      "kicker": "02 · Project wireframe",
+      "title": "From listing to verdict in three tabs",
+      "image": "decks/assets/wireframe-app.png",
+      "caption": "Schematic of the running dashboard: 1 Predict (form, then price and band), 2 Batch CSV (price and verdict for every row), 3 Model report (error by price band).",
+      "notes": "This is a schematic of streamlit_app.py as it runs on port 8501, not a design mock-up, and the price shown is the model's real output for a 2015 Camry. The journey is: type the car, read the estimate and its band, compare it with the asking price, and for a lot, drop in a CSV. The third tab is the honest one: it shows where the model is weakest, so a user can see the error before trusting the number."
+    },
+    {
+      "layout": "table",
+      "background": "decks/assets/slide-04.png",
+      "kicker": "03 · End users and features",
+      "title": "Four end users, four jobs the app finishes",
+      "table": {
+        "columns": [
+          "End user",
+          "What they need",
+          "Feature that does it"
+        ],
+        "rows": [
+          [
+            "Individual buyer",
+            "A fair benchmark before negotiating",
+            "Predict tab: price and 80% band in under three seconds"
+          ],
+          [
+            "Dealer or seller",
+            "Price a whole forecourt without overpricing",
+            "Batch CSV: price, band and verdict on every row"
+          ],
+          [
+            "Fleet or insurer valuer",
+            "One consistent number across reviewers",
+            "Deterministic API: same eleven fields, same price"
+          ],
+          [
+            "Analyst or QA",
+            "Know where the model fails first",
+            "Model report tab: error by price band, make and year"
+          ]
+        ]
+      },
+      "notes": "Each persona maps to one shipped feature, not a planned one. The buyer uses the single prediction; the dealer uses the batch upload; the valuer needs determinism, which is why the API is stateless and the thresholds are fixed; the analyst needs the error report, and that tab is the reason the app can be trusted in a review meeting."
+    },
+    {
+      "layout": "split",
+      "background": "decks/assets/slide-05.png",
+      "kicker": "04 · Data structure",
+      "title": "One clean table: 163,736 listings, no gaps",
+      "body": "No database: one flat CSV is the store. Listings from Kaggle, NHTSA vPIC specs and a scraper merge on make, model and year into one schema, with no duplicate rows. Entities: listing, spec, prediction. The target is skewed regression, not a balanced classification set, so IQR outliers are cut per model group.",
+      "bullets": [
+        "163,736 rows, 13 columns, no missing values",
+        "295,454 raw listings; 4.75 price skew, median $10,999",
+        "3,709 models over 42 makes; 38% condition 'unknown' imputed",
+        "IQR outliers cut per model group; 80/20 split before encoding"
+      ],
+      "sources": [
+        {
+          "title": "docs/02_data_collection.md — three sources and their roles"
+        },
+        {
+          "title": "docs/03_data_integration.md — merge keys and schema"
+        },
+        {
+          "title": "docs/04_eda_and_cleaning.md — IQR rule and imputation"
+        }
+      ],
+      "notes": "The template asks about the database architecture; be direct that there is none, by design: a 163,000-row table fits in memory and a relational store would add moving parts for no gain. If the project had to scale, the schema already anticipates it: listing, vehicle spec and prediction are separate entities joined on make, model and year. The class imbalance the template asks about does not apply to a regression target, so the honest answer is the skew of 4.75 and the per-model IQR filter that follows from it."
+    },
+    {
+      "layout": "features",
+      "background": "decks/assets/slide-06.png",
+      "kicker": "05 · Languages and frameworks",
+      "title": "One Python stack: model, API, dashboard, Docker",
+      "items": [
+        {
+          "icon": "code",
+          "title": "Python 3.11",
+          "body": "pandas and NumPy for the pipeline; scikit-learn for encoders, 5-fold CV and the Ridge baseline"
+        },
+        {
+          "icon": "cpu",
+          "title": "XGBoost",
+          "body": "2,616 trees at depth 8, 25 MB and 22 s to fit; best 5-fold R² of 0.858, ahead of LightGBM 0.854 and CatBoost 0.848"
+        },
+        {
+          "icon": "chart-bar",
+          "title": "Streamlit",
+          "body": "The dashboard: Predict, Batch CSV and Model report tabs on port 8501"
+        },
+        {
+          "icon": "server",
+          "title": "Flask",
+          "body": "GET /, /health and /model-info; POST /predict with input-schema validation"
+        },
+        {
+          "icon": "package",
+          "title": "Docker Compose",
+          "body": "One image; API on port 5000 and dashboard on 8501, started with a single command"
+        },
+        {
+          "icon": "check",
+          "title": "pytest and Postman",
+          "body": "43 automated checks plus a Postman collection over every endpoint"
+        }
+      ],
+      "notes": "Supporting technologies, since they do not fit on the card grid: Kaggle and the NHTSA vPIC API for the data, a scraper for the extra listings, matplotlib for the seven figures in reports/figures, and GitHub for the repository and the pull requests. LightGBM and CatBoost were benchmarked and kept as comparison baselines, not shipped."
+    },
+    {
+      "layout": "metric",
+      "background": "decks/assets/slide-07.png",
+      "kicker": "06 · Live application and testing",
+      "title": "Live in beta: 0.868 R² on unseen listings",
+      "stats": [
+        {
+          "value": "0.868",
+          "label": "holdout R², 95% CI 0.844 to 0.887"
+        },
+        {
+          "value": "$2,598",
+          "label": "mean absolute error, median $1,570"
+        },
+        {
+          "value": "2,616 trees",
+          "label": "depth 8, 25 MB, 22 s to fit"
+        },
+        {
+          "value": "32,744",
+          "label": "held-out rows, scored once"
+        }
+      ],
+      "body": "Live in beta: the Flask API and Streamlit dashboard run from one Docker image, and the sample 2015 Camry returns $15,389 [$10,295, $20,216]. Unit 43/43, integration via Postman on every endpoint; QA feedback shaped the report tab, and user testing is the next phase.",
+      "sources": [
+        {
+          "title": "src/resources/metrics/evaluation_report.json — holdout metrics and bootstrap interval"
+        },
+        {
+          "title": "docs/09_model_evaluation.md — error analysis and weakest band"
+        }
+      ],
+      "notes": "State is beta, not production: the app is stable on the sample data and the API contract is frozen, but there has been no live user trial yet. Testing phases so far: unit and contract tests (43/43), an integration pass with the Postman collection, and the evaluation report. Feedback is currently internal QA: the report tab surfaces the weak band, and the next phase is a pilot with real dealers."
+    },
+    {
+      "layout": "timeline",
+      "background": "decks/assets/slide-08.png",
+      "kicker": "07 · Deliverables",
+      "title": "Four milestones, all shipped into the repository",
+      "items": [
+        {
+          "tag": "26 Nov",
+          "title": "Data foundation",
+          "body": "Business case, collection from Kaggle, NHTSA vPIC and a scraper; docs 01–03"
+        },
+        {
+          "tag": "1 Dec",
+          "title": "Cleaning and EDA",
+          "body": "295,454 rows to 163,736 x 13, per-model IQR; docs 04–05 and 7 figures"
+        },
+        {
+          "tag": "3 Dec",
+          "title": "Model and tuning",
+          "body": "XGBoost tuned with RandomizedSearchCV, exported at 25 MB; docs 06–08"
+        },
+        {
+          "tag": "3 Dec",
+          "title": "App and API",
+          "body": "Streamlit, Flask, Docker Compose, 43/43 checks; docs/09 flags $17,142 on 416 of 32,744 cars above $60k"
+        },
+        {
+          "tag": "Ships",
+          "title": "Final products",
+          "body": "Cleaned dataset, model artifact, REST API, dashboard, notebooks 01–09 and docs 01–09"
+        }
+      ],
+      "notes": "The timeline uses the repository's real commit dates, not planned ones. What ships: the cleaned CSV, the exported XGBoost model with its metadata JSON, the Flask API, the Streamlit dashboard, the Docker Compose stack, nine notebooks and nine documents. The evaluation report is deliberately listed as a deliverable because it defines the model's limits."
+    },
+    {
+      "layout": "team",
+      "background": "decks/assets/slide-09.png",
+      "kicker": "08 · Team and roles",
+      "title": "Four owners, one workstream each",
+      "items": [
+        {
+          "title": "TheMohamedFarag",
+          "body": "Data engineering and product: business case, collection, integration, cleaning, Flask API, Docker"
+        },
+        {
+          "title": "themuhannad",
+          "body": "Modelling and evaluation: production trainer in src/main, benchmarks, model artifacts, report figures"
+        },
+        {
+          "title": "khairy-mo-001-cmd",
+          "body": "Feature engineering and tuning: phases 5–7 scripts and notebooks, RandomizedSearchCV, export"
+        },
+        {
+          "title": "Omar Essam",
+          "body": "EDA and data cleaning: docs/04 and the cleaning notebook"
+        },
+        {
+          "title": "How we worked",
+          "body": "One branch and pull request per phase (#1–3), notebooks and docs committed with the code, shared config in src/conf"
+        }
+      ],
+      "notes": "Roles are taken from the commit history in this repository, not from a separate team sheet: each member's workstream matches the files they authored. Collaboration ran one branch and one pull request per phase, with the notebooks and their documents committed alongside the source, so every number in this deck traces back to a file someone reviewed."
+    },
+    {
+      "layout": "closing",
+      "background": "decks/assets/slide-10.png",
+      "kicker": "09 · Thank you",
+      "title": "Thank you — questions welcome",
+      "subtitle": "Repository: github.com/TheMohamedFarag/Car-Value-Prediction · [Your Name] · [contact email]",
+      "notes": "Close by inviting questions on two things: the evaluation limits and how the price band is computed. Contact for follow-up is the repository, where issues can be opened against the API or the dashboard. Replace the bracketed presenter name and email with the final ones before submission."
+    }
+  ]
+}
