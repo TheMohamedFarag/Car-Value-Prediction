@@ -21,12 +21,17 @@ import pandas as pd
 from sklearn.base import BaseEstimator
 
 from src.conf.config import get_config, resolve_path
+from src.main.compatibility import load_compatibility
 from src.main.text_normalize import normalize_make, normalize_model
 from src.utils.io import load_json
 from src.utils.legacy import ensure_legacy_on_path, load_fe
 from src.utils.logger import get_logger
 
 log = get_logger(__name__)
+
+# Member 3's features treat 10 miles or less as a made-up "placeholder" odometer value,
+# which would price a 0-mile car below a 50-mile one. Such inputs are priced as 11 miles.
+LOWEST_REAL_MILEAGE = 11
 
 RecordsLike = pd.DataFrame | Mapping[str, Any] | Iterable[Mapping[str, Any]]
 
@@ -42,6 +47,7 @@ class PredictionResult:
     clean_input: pd.DataFrame | None = None
     asking: np.ndarray | None = None
     verdicts: list[str | None] | None = None
+    issues: list[list[str]] | None = None
 
     def to_frame(self) -> pd.DataFrame:
         """Return the validated inputs with ``predicted_price, price_low, price_high``."""
@@ -49,6 +55,8 @@ class PredictionResult:
         df["predicted_price"] = self.price.round(0)
         df["price_low"] = self.low.round(0)
         df["price_high"] = self.high.round(0)
+        if self.issues is not None:
+            df["consistency"] = ["ok" if not i else "; ".join(i) for i in self.issues]
         if self.verdicts is not None:
             df["asking_price"] = self.asking
             df["difference"] = (self.asking - self.price).round(0)
@@ -84,13 +92,20 @@ def load_metadata(path: str | None = None) -> dict[str, Any]:
     return load_json(Path(path) if path else resolve_path("model_metadata"))
 
 
+def _tidy_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    """Match column names loosely (``" Title Status "`` -> ``title_status``)."""
+    frame = frame.copy()
+    frame.columns = [str(c).strip().lower().replace(" ", "_") for c in frame.columns]
+    return frame.loc[:, ~frame.columns.duplicated()]
+
+
 def _to_frame(records: RecordsLike) -> pd.DataFrame:
     if isinstance(records, pd.DataFrame):
-        return records.copy()
+        return _tidy_columns(records)
     if isinstance(records, Mapping):
-        return pd.DataFrame([dict(records)])
+        return _tidy_columns(pd.DataFrame([dict(records)]))
     try:
-        return pd.DataFrame(list(records))
+        return _tidy_columns(pd.DataFrame(list(records)))
     except TypeError as exc:
         raise ValueError("Input must be a DataFrame, a dict, or a list of dicts.") from exc
 
@@ -243,11 +258,23 @@ def predict_price(records: RecordsLike, model: BaseEstimator | None = None,
                                                                        na_value=np.nan)
         frame = frame.drop(columns=[column])
     clean, warnings = validate_input(frame, meta)
-    price = np.clip(np.asarray(model.predict(clean), dtype=float), 0, None)
+    tiny = int((clean["mileage"] < LOWEST_REAL_MILEAGE).sum())
+    if tiny:
+        warnings.append(f"'mileage': {tiny} value(s) under {LOWEST_REAL_MILEAGE} miles priced as "
+                        f"{LOWEST_REAL_MILEAGE} miles")
+    inputs = clean.assign(mileage=clean["mileage"].clip(lower=LOWEST_REAL_MILEAGE))
+    price = np.clip(np.asarray(model.predict(inputs), dtype=float), 0, None)
     iv = meta.get("prediction_interval", {"low_ratio": 1.0, "high_ratio": 1.0})
     result = PredictionResult(price=price, low=price * iv["low_ratio"],
                               high=price * iv["high_ratio"], warnings=warnings,
                               clean_input=clean)
+    compat = load_compatibility()
+    if compat is not None:  # flag combinations of details never seen together
+        result.issues = [compat.check(r) for r in clean.to_dict("records")]
+        flagged = sum(map(bool, result.issues))
+        if flagged:
+            warnings.append(f"{flagged} car(s) have details that do not go together "
+                            "(see 'consistency'); their estimates are less reliable")
     if asking is not None:
         result.asking = asking
         result.verdicts = [price_verdict(a, p) for a, p in zip(asking, price)]

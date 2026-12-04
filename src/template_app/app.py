@@ -18,9 +18,12 @@ from flask import Flask, Response, jsonify, request
 
 from src.conf.config import get_config
 from src.main.predict import load_metadata, load_model, predict_price
-from src.utils.logger import get_logger
+from src.utils.logger import get_logger, quiet_third_party_warnings
 
 log = get_logger(__name__)
+
+MAX_TEXT = 100                  # longest text value accepted in a record
+MAX_BODY_BYTES = 2 * 1024 * 1024  # largest request body accepted
 
 
 def _error(message: str, status: int) -> tuple[Response, int]:
@@ -38,6 +41,13 @@ def _records(payload: Any) -> list[dict[str, Any]]:
         raise ValueError("Send a JSON object, a list of objects, or {\"records\": [...]}.")
     if not all(isinstance(r, dict) and r for r in payload):
         raise ValueError("Every record must be a non-empty JSON object.")
+    for record in payload:
+        for key, value in record.items():
+            if value is not None and (isinstance(value, bool)
+                                      or not isinstance(value, (str, int, float))):
+                raise ValueError(f"'{key[:40]}' must be text or a number.")
+            if isinstance(value, str) and len(value) > MAX_TEXT:
+                raise ValueError(f"'{key[:40]}' is longer than {MAX_TEXT} characters.")
     return payload
 
 
@@ -47,8 +57,14 @@ def create_app() -> Flask:
     Returns:
         A configured :class:`flask.Flask` instance.
     """
+    quiet_third_party_warnings()
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_BODY_BYTES
     limit = get_config()["api"]["max_records"]
+
+    @app.errorhandler(413)
+    def too_large(_: Exception) -> tuple[Response, int]:
+        return _error("Request body is too large.", 413)
 
     @app.get("/")
     def index() -> Response:
@@ -91,6 +107,9 @@ def create_app() -> Flask:
         predictions = [{"predicted_price": round(float(p)), "price_low": round(float(lo)),
                         "price_high": round(float(hi))}
                        for p, lo, hi in zip(result.price, result.low, result.high)]
+        if result.issues is not None:  # details that never occur together
+            for row, issues in zip(predictions, result.issues):
+                row["consistent"], row["issues"] = not issues, issues
         if result.verdicts is not None:  # an asking_price was sent
             for row, asking, verdict in zip(predictions, result.asking, result.verdicts):
                 if verdict:

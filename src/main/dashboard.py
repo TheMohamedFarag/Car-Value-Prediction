@@ -1,6 +1,7 @@
 """Cached loaders and formatting shared by the Streamlit pages."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import pandas as pd
@@ -40,3 +41,27 @@ def get_table(key: str) -> pd.DataFrame | None:
 def money(x: float) -> str:
     """Format dollars."""
     return f"${x:,.0f}"
+
+
+def csv_safe(frame: pd.DataFrame) -> pd.DataFrame:
+    """Stop spreadsheet programs from running uploaded text as a formula.
+
+    A cell starting with ``= + - @`` (or a tab / carriage return) is treated as a
+    formula by Excel, so a leading apostrophe is added to such text values.
+    """
+    def defuse(value: Any) -> Any:
+        if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+            return "'" + value
+        return value
+
+    out = frame.copy()
+    for column in out.columns:
+        if not pd.api.types.is_numeric_dtype(out[column]):
+            out[column] = out[column].map(defuse)
+    out.columns = [defuse(str(c)) for c in out.columns]
+    return out
+
+
+def plain(text: Any) -> str:
+    """Escape Markdown so user text and dollar signs are shown literally."""
+    return re.sub(r"([\\`*_\[\]()<>#~$|:!{}])", r"\\\1", str(text))

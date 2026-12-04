@@ -7,6 +7,7 @@ with timestamp, level, module, function name and line number.
 from __future__ import annotations
 
 import logging
+import warnings
 from logging.handlers import RotatingFileHandler
 
 from src.conf.config import get_config, resolve_path
@@ -35,6 +36,18 @@ def _configure_root() -> None:
     root.addHandler(console)
     root.propagate = False
     _CONFIGURED = True
+
+
+def quiet_third_party_warnings() -> None:
+    """Hide two known notices from library internals that we cannot change.
+
+    category_encoders still sets a deprecated pandas option, and scikit-learn
+    warns about parameters of ``TargetEncoder`` stored inside the saved model.
+    Every other warning is left visible.
+    """
+    warnings.filterwarnings("ignore", message=r".*future\.no_silent_downcasting.*")
+    warnings.filterwarnings("ignore", category=FutureWarning,
+                            message=r".*TargetEncoder\.shuffle.*")
 
 
 def get_logger(name: str) -> logging.Logger:

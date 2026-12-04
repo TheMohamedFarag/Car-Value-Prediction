@@ -53,6 +53,8 @@ def build_pipeline(config: dict[str, Any] | None = None,
         tree_method="hist", device=final["device"], n_jobs=final["train_threads"],
         enable_categorical=final["encoder"]["encoding"] == "native",
         random_state=cfg["project"]["random_state"],
+        # price rules from design.json: e.g. more miles can never raise the price
+        monotone_constraints=final.get("monotone_constraints"),
         **{**final["params"], **(overrides or {})})
     return Pipeline([("builder", CarFeatureBuilder()),
                      ("encoder", FeatureEncoder(**final["encoder"])),
@@ -149,6 +151,9 @@ def train(config: dict[str, Any] | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
     pipe = build_pipeline(cfg).fit(X, y)
     fit_seconds = time.perf_counter() - t0
+    # the rules are already inside the trees; XGBoost cannot re-apply a name-keyed dict
+    # when parameters change, so drop it before switching to inference settings
+    pipe.named_steps["model"].monotone_constraints = None
     # inference runs on CPU with few threads (lowest latency for small requests)
     pipe.set_params(model__device="cpu", model__n_jobs=final["inference_threads"])
 
@@ -167,6 +172,7 @@ def train(config: dict[str, Any] | None = None) -> dict[str, Any]:
     meta = {
         "model": final["algorithm"], "target": final["target"], "encoder": final["encoder"],
         "params": final["params"], "train_device": final["device"],
+        "monotone_constraints": final.get("monotone_constraints"),
         "cv_metrics": {**{k: float(folds[k].mean()) for k in folds.columns if k != "fold"},
                        "r2_std": float(folds["r2"].std(ddof=0))},
         "cv_folds": folds.to_dict("records"),
@@ -179,6 +185,9 @@ def train(config: dict[str, Any] | None = None) -> dict[str, Any]:
         "exported_at": pd.Timestamp.now(tz="UTC").isoformat(),
     }
     save_json(meta, resolve_path("model_metadata", cfg))
+    from src.main.compatibility import save_compatibility
+
+    save_compatibility(X, cfg)  # which details go together, for input checks
     return meta
 
 

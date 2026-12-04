@@ -16,7 +16,11 @@
     "figures_dir": "reports/figures",
     "log_file": "logs.log",
     "market_summary": "src/resources/metrics/market_summary.json",
-    "model_comparison": "src/resources/metrics/model_comparison.csv"
+    "model_comparison": "src/resources/metrics/model_comparison.csv",
+    "vehicle_specs": "src/resources/vehicle_specs.json",
+    "vehicle_rules": "src/conf/vehicle_rules.json",
+    "compatibility_table": "src/resources/compatibility.csv",
+    "compatibility_meta": "src/resources/compatibility.json"
   },
   "logging": {
     "level": "INFO",
@@ -64,6 +68,9 @@
     }
   },
   "final_model": {
+    "monotone_constraints": {"mileage": -1, "log_mileage": -1, "miles_per_year": -1,
+                             "mileage_ratio_to_year_avg": -1},
+    "price_rule": "More miles never raise the price (monotonic constraint on every mileage feature).",
     "algorithm": "xgboost",
     "selected_by": "experiments/ (see experiments/results/selection.json)",
     "target": "raw",
@@ -188,5 +195,17 @@
     ],
     "top_makes": 15,
     "min_group": 30
+  },
+  "compatibility": {
+    "min_share": 0.05,
+    "min_count": 3,
+    "min_model_listings": 15,
+    "min_model_choice": 3,
+    "year_quantiles": [
+      0.01,
+      0.99
+    ],
+    "year_tolerance": 1,
+    "min_joint": 2
   }
 }

@@ -96,3 +96,17 @@ def test_real_model_robustness_report(real_model: Any) -> None:
     report = run_robustness(model, meta, n_standard=500, save=False)
     failed = report[~report["passed"]]
     assert failed.empty, failed.to_string()
+
+
+def test_more_miles_never_raise_the_price(real_model: Any) -> None:
+    """The production model carries a monotonic rule on every mileage feature."""
+    from src.main.predict import predict_price
+
+    model, meta = real_model
+    miles = [0, 1, 5, 10, 11, 50, 1_000, 5_000, 10_000, 20_000, 30_000, 60_000, 90_000, 123_456,
+             150_000, 250_000, 999_999]
+    for make, name, year in (("ford", "explorer", 2015), ("nissan", "rogue", 2016),
+                             ("toyota", "camry", 2012), ("ford", "f-150", 2018)):
+        cars = [{"make": make, "model": name, "year": year, "mileage": m} for m in miles]
+        price = predict_price(cars, model, meta).price
+        assert all(b <= a + 0.5 for a, b in zip(price, price[1:])), (make, name, price.round())

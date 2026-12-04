@@ -1,10 +1,46 @@
-# DEPI colour scheme, shared with the presentation.
+# Two looks, switchable in the app: menu (top right) -> System / Light / Dark.
+#   Dark  = "Showroom": deep navy, electric teal and amber
+#   Light = "DEPI": the presentation's green, blue and gold
 [theme]
-base = "light"
+font = "sans-serif"
+headingFontWeights = [800, 700, 700]
+baseRadius = "0.8rem"
+buttonRadius = "2rem"
+showWidgetBorder = true
+paddingTop = "4rem"
+metricValueFontSize = "2.1rem"
+metricValueFontWeight = 700
+
+[theme.light]
 primaryColor = "#047954"
-textColor = "#0D0D0D"
+backgroundColor = "#F1F5F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0D1B14"
 linkColor = "#336EA8"
-chartCategoricalColors = ["#047954", "#336EA8", "#D7B119", "#0FAB7D"]
+borderColor = "#D3E2DA"
+dataframeHeaderBackgroundColor = "#E5F1EB"
+chartCategoricalColors = ["#047954", "#336EA8", "#B8860B", "#C2410C"]
+
+[theme.dark]
+primaryColor = "#0F9D8C"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#131C2E"
+textColor = "#E6EDF7"
+linkColor = "#5EEAD4"
+borderColor = "#24344F"
+dataframeHeaderBackgroundColor = "#182338"
+chartCategoricalColors = ["#2DD4BF", "#F5B83D", "#60A5FA", "#FB7185"]
 
 [browser]
 gatherUsageStats = false
+
+[server]
+# Only this computer can open the app (Docker overrides this with --server.address=0.0.0.0).
+address = "localhost"
+maxUploadSize = 5          # MB, for the CSV upload
+enableXsrfProtection = true
+enableCORS = true
+
+[client]
+showErrorDetails = "none"  # never show tracebacks or file paths to visitors
+toolbarMode = "viewer"     # hides the Deploy button and developer menu items
