@@ -16,22 +16,22 @@ and `src/main/robustness.py`. Run with `python run.py evaluate` and
 
 | Metric | Training | Cross-validation | Test |
 |---|---|---|---|
-| R² | 0.953 | 0.858 ± 0.007 | 0.868 |
-| MAE | $1,944 | $2,654 | $2,598 |
-| RMSE | $3,070 | $5,322 | $5,116 |
+| R² | 0.938 | 0.852 ± 0.007 | 0.862 |
+| MAE | $2,131 | $2,711 | $2,659 |
+| RMSE | $3,521 | $5,420 | $5,235 |
 
-95% bootstrap range of test R²: 0.844 to 0.887. Median absolute error: $1,570.
+95% bootstrap range of test R²: 0.838 to 0.881. Median absolute error: $1,586.
 
 ## Errors by price
 
 | Actual price | Test cars | MAE | Bias (predicted − actual) | Median % error |
 |---|---|---|---|---|
-| $0–5k | 6,080 | $1,781 | +$1,494 | 33% |
-| $5–10k | 9,151 | $1,718 | +$577 | 16% |
-| $10–20k | 10,286 | $2,326 | +$16 | 12% |
-| $20–35k | 5,219 | $3,428 | −$805 | 10% |
-| $35–60k | 1,592 | $6,004 | −$3,087 | 10% |
-| $60k+ | 416 | $17,142 | −$10,592 | 12% |
+| $0–5k | 6,080 | $1,840 | +$1,412 | 34% |
+| $5–10k | 9,151 | $1,779 | +$593 | 16% |
+| $10–20k | 10,286 | $2,362 | −$2 | 12% |
+| $20–35k | 5,219 | $3,517 | −$805 | 10% |
+| $35–60k | 1,592 | $6,183 | −$3,004 | 10% |
+| $60k+ | 416 | $17,027 | −$9,216 | 12% |
 
 ## Findings
 
@@ -39,12 +39,16 @@ and `src/main/robustness.py`. Run with `python run.py evaluate` and
 2. **Pulled toward the middle.** Cheap cars are priced too high and expensive
    cars too low. Both ends have fewer or noisier listings.
 3. **Newer cars are easier.** Median error is about 9% for 2020 and newer, and
-   about 34% for cars older than 1995.
-4. **What the model relies on most:** the typical price of the make and model,
-   the year and age, the base model name and the fuel type.
-5. **Some overfitting.** Training R² (0.953) is well above validation (0.858).
-6. **Mileage is not strictly monotonic** at the low end: a sample 2015 Camry was
-   priced lower at 10k miles than at 60k miles.
+   about 37% for cars older than 1995.
+4. **What the model relies on most:** the model name, mileage, model year and
+   age, then make and fuel type.
+5. **Some overfitting.** Training R² (0.938) is above validation (0.852).
+6. **Price never rises with mileage.** Without a rule, cheap low-mileage adverts
+   made some estimates rise with mileage (a 2015 Explorer: $7,334 at 10k miles,
+   $13,977 at 30k). A monotonic constraint on every mileage feature fixed this.
+7. **Two oddities remain, and come from the listings.** "New" can price a little
+   below "like new" (sellers use "new" loosely), and 2002 heavy-duty diesel trucks
+   price above 2003 ones (buyers prefer the older 7.3L engine, replaced in 2003).
 
 ## Limits
 
@@ -63,4 +67,3 @@ single predictions, row order, repeatability and a mileage trend check.
 
 - Split the data before outlier filtering, to measure performance on raw listings.
 - Predict a price range directly (quantile models) for expensive cars.
-- Add constraints so that price cannot rise with mileage.

@@ -1,0 +1,106 @@
+column,make,model,from,to,price_from,price_to
+year,chevrolet,silverado 1500,2004,2005,11429,11220
+year,jeep,grand cherokee,2000,2001,7109,6966
+year,gmc,sierra 1500,2000,2001,11682,11457
+year,subaru,forester,2002,2003,6510,6435
+year,subaru,outback,2002,2003,6680,6612
+year,jeep,wrangler,2005,2006,11474,11330
+year,jeep,wrangler,2007,2008,11238,10997
+year,honda,civic,2000,2001,5894,5805
+year,ford,f250 super,2000,2001,20349,20080
+year,ford,f250 super,2001,2002,20080,19271
+year,ford,f250 super,2002,2003,19271,15881
+year,ford,f250 super,2003,2004,15881,15570
+year,toyota,tacoma,2002,2003,15770,15352
+year,jeep,wrangler unlimited,2004,2005,14653,14438
+year,jeep,wrangler unlimited,2005,2006,14438,14033
+year,jeep,wrangler unlimited,2006,2007,14033,13488
+year,jeep,wrangler unlimited,2007,2008,13488,13067
+year,toyota,corolla,2002,2003,5869,5780
+year,toyota,corolla,2020,2021,15465,15130
+year,ford,explorer,2002,2003,5861,5732
+year,ford,f350 super,2000,2001,20941,20589
+year,ford,f350 super,2001,2002,20589,20003
+year,ford,f350 super,2002,2003,20003,17000
+year,ford,f350 super,2003,2004,17000,16448
+year,dodge,grand caravan,2003,2004,6569,6482
+year,ford,f250,2000,2001,11678,11533
+year,ford,f250,2002,2003,11513,10941
+year,ford,f250,2003,2004,10941,10480
+year,ford,f250,2004,2005,10480,10245
+year,ram,2500,2002,2003,22134,21492
+year,ram,2500,2007,2008,22906,22628
+year,ram,2500,2020,2021,38212,37540
+year,chevrolet,silverado 2500hd,2006,2007,14156,13634
+year,ford,f150 supercrew,2002,2003,11661,11463
+year,ford,f150 supercrew,2004,2005,11503,10708
+year,honda,odyssey,2000,2001,7388,7313
+year,toyota,prius,2002,2003,7251,7058
+year,toyota,highlander,2002,2003,9206,9097
+year,chevrolet,tahoe,2000,2001,9360,9256
+year,mercedes-benz,cclass,2000,2001,4618,4555
+year,toyota,4runner,2000,2001,14888,14721
+year,toyota,4runner,2002,2003,14620,13969
+year,ford,f350,2000,2001,22106,21357
+year,ford,f350,2001,2002,21357,20156
+year,ford,f350,2002,2003,20156,16659
+year,ford,f350,2003,2004,16659,16233
+year,toyota,tundra,2000,2001,13768,13432
+year,jeep,cherokee,2000,2001,7550,7347
+year,chevrolet,silverado,2000,2001,11050,10938
+year,chevrolet,silverado,2006,2007,12785,12405
+year,ford,f150 xlt,2003,2004,9581,9367
+year,honda,civic lx,2000,2001,6207,6135
+year,ford,explorer xlt,2002,2003,6016,5908
+year,chevrolet,silverado 2500,2003,2004,12218,11924
+condition,ford,f150,like new,new,19226,18299
+condition,chevrolet,silverado 1500,like new,new,21284,20543
+condition,jeep,grand cherokee,like new,new,12700,11658
+condition,toyota,camry,like new,new,12968,12764
+condition,honda,accord,like new,new,13174,12567
+condition,subaru,forester,like new,new,11821,11192
+condition,subaru,outback,like new,new,11898,11364
+condition,jeep,wrangler,like new,new,17414,16202
+condition,honda,civic,like new,new,12273,11888
+condition,ford,f250 super,excellent,like new,31119,30402
+condition,ford,f250 super,like new,new,30402,28841
+condition,jeep,wrangler unlimited,like new,new,18869,17535
+condition,toyota,corolla,like new,new,11916,11561
+condition,nissan,altima,like new,new,7725,7338
+condition,ford,escape,like new,new,8548,8064
+condition,nissan,rogue,like new,new,8712,8203
+condition,honda,crv,like new,new,15957,15151
+condition,ford,explorer,like new,new,11504,10659
+condition,dodge,grand caravan,excellent,like new,10109,9970
+condition,toyota,rav4,like new,new,16173,15757
+condition,ford,f250,excellent,like new,22908,22473
+condition,ford,f250,like new,new,22473,22179
+condition,ram,2500,like new,new,34535,32985
+condition,chevrolet,equinox,like new,new,7703,7391
+condition,hyundai,sonata,like new,new,7996,7745
+condition,hyundai,elantra,like new,new,7619,7331
+condition,hyundai,santa fe,like new,new,9750,9561
+condition,toyota,prius,like new,new,13091,12938
+condition,nissan,sentra,like new,new,6998,6604
+condition,toyota,sienna,excellent,like new,20748,20363
+condition,toyota,highlander,like new,new,19532,18467
+condition,chevrolet,tahoe,like new,new,19101,18112
+condition,subaru,impreza,like new,new,10702,10539
+condition,mercedes-benz,cclass,like new,new,10833,10679
+condition,honda,pilot,like new,new,15635,14688
+condition,ford,f350,like new,new,33960,31622
+condition,toyota,tundra,like new,new,28318,27629
+condition,jeep,cherokee,like new,new,10438,9830
+condition,bmw,x3,like new,new,11077,10728
+condition,bmw,x5,like new,new,13191,12197
+condition,chevrolet,malibu,excellent,like new,8107,8009
+condition,chevrolet,malibu,like new,new,8009,7905
+condition,chevrolet,silverado,excellent,like new,21453,20598
+condition,acura,mdx,like new,new,15727,14877
+condition,subaru,crosstrek,like new,new,13621,13325
+condition,honda,civic lx,like new,new,12099,11742
+condition,ford,explorer xlt,like new,new,11525,10592
+condition,chevrolet,equinox lt,like new,new,8575,7892
+condition,chevrolet,express 2500,like new,new,16146,14473
+condition,lexus,rx 350,like new,new,20973,20508
+title_status,ford,mustang,salvage,rebuilt,10483,10141

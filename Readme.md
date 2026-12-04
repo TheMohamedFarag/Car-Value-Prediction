@@ -6,9 +6,14 @@ dashboard.
 
 | Metric | Cross-validation (5 folds) | Held-out test |
 |---|---|---|
-| R² | 0.858 | 0.868 |
-| MAE | $2,654 | $2,598 |
-| RMSE | $5,322 | $5,116 |
+| R² | 0.852 | 0.862 |
+| MAE | $2,711 | $2,659 |
+| RMSE | $5,420 | $5,235 |
+
+The model carries one price rule: more miles can never raise the estimate
+(`final_model.monotone_constraints` in `src/conf/design.json`). Without it the
+same settings scored 0.858 / 0.868, but 23% of mileage steps went the wrong way
+(`python experiments/probe_prices.py`).
 
 Price outliers were filtered on the whole dataset before the train/test split, so
 these scores are optimistic for unusual listings. See
@@ -126,6 +131,29 @@ Three pages: **Market insights** (prices in the data), **Model performance**
 (accuracy, model comparison, weak spots) and **Price check** (fair price, range
 and, given an asking price, a Good Deal / Fair Price / Overpriced verdict; the
 band is set in `design.json` -> `verdict`). The API accepts `asking_price` too.
+
+The Price check dropdowns depend on each other (make -> model -> year -> body
+type -> fuel -> cylinders -> drive -> transmission). Drive, fuel, cylinders and
+transmission list what the model was built with in that year, according to the
+US EPA fuel economy data (https://www.fueleconomy.gov/feg/download.shtml);
+body styles, heavy-duty trucks and big vans come from hand-written rules in
+`src/conf/vehicle_rules.json`. The training listings only order the choices, and
+decide alone for the few models the reference does not know. The page blocks
+combinations that do not go together. CSV rows and API calls are not blocked,
+but get a `consistency` column / `issues` list.
+
+Rebuild the tables with `python -m src.main.compatibility` (training does it
+automatically). To refresh the EPA reference, download `vehicles.csv.zip` and run
+`python -I src/main/vehicle_specs_build.py vehicles.csv.zip src/resources/vehicle_specs.json`.
+
+The sources and the cross-check against EPA and NHTSA are described in
+[docs/10_car_list_sources.md](docs/10_car_list_sources.md). Every number and
+message on the dashboard is explained in
+[docs/11_dashboard_questions.md](docs/11_dashboard_questions.md).
+
+The dashboard has a dark and a light theme (`.streamlit/config.toml`); switch
+with System / Light / Dark in the top-right menu. The banner, cards and price
+meter are in `src/main/ui.py`. It only listens on `localhost`.
 
 ## Docker
 

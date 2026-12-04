@@ -23,12 +23,17 @@ Full benchmark code and results: `experiments/`. Production: `src/main/`.
 
 | Metric | Training | Cross-validation | Test |
 |---|---|---|---|
-| R² | 0.9526 | 0.8575 | 0.8682 |
-| MAE | $1,944 | $2,654 | $2,598 |
-| RMSE | $3,070 | $5,322 | $5,116 |
+| R² | 0.9377 | 0.8522 | 0.8620 |
+| MAE | $2,131 | $2,711 | $2,659 |
+| RMSE | $3,521 | $5,420 | $5,235 |
+
+These are the figures of the model in use. After the comparison above (run without
+price rules), one monotonic constraint was added: more miles can never raise the
+price. It removed all wrong-direction mileage steps (83 of 360 before) and cost
+0.006 in test R² and $61 in test MAE.
 
 ## Limits
 
 - Price outliers were filtered on the whole dataset before the split, so test scores are optimistic.
 - Cheap cars are over-priced and cars above $60k under-priced.
-- Tree models show a train-to-validation R² gap of about 0.11.
+- Tree models show a train-to-validation R² gap of about 0.09 to 0.11.
