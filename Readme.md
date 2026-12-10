@@ -1,6 +1,6 @@
 # Car Value Prediction
 
-Predicts the fair market value of a used car from its make, model, year, mileage, and listing details, and classifies any asking price into a clear buying or selling verdict (**Good Deal**, **Fair Price**, or **Overpriced**). Powered by a tuned **XGBoost** regression pipeline served through a **Streamlit** dashboard, **Flask REST API**, and containerized **Docker** environment.
+Predicts the fair market value of a car from its make, model, year, mileage, and listing details, and classifies any asking price into a clear buying or selling verdict (**Good Deal**, **Fair Price**, or **Overpriced**). Powered by a tuned **XGBoost** regression pipeline served through a **Streamlit** dashboard, **Flask REST API**, and containerized **Docker** environment.
 
 **[Live App](https://car-value-price-prediction.streamlit.app/)**
 
