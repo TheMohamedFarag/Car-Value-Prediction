@@ -1,204 +1,220 @@
 # Car Value Prediction
 
-Predicts the asking price of a used car from its make, model, year, mileage and
-listing details. One XGBoost model, served through a Flask API and a Streamlit
-dashboard.
+Predicts the fair market value of a used car from its make, model, year, mileage, and listing details, and classifies any asking price into a clear buying or selling verdict (**Good Deal**, **Fair Price**, or **Overpriced**). Powered by a tuned **XGBoost** regression pipeline served through a **Streamlit** dashboard, **Flask REST API**, and containerized **Docker** environment.
 
-| Metric | Cross-validation (5 folds) | Held-out test |
+**[Live App](https://car-value-price-prediction.streamlit.app/)**
+
+Collaborating with [Omar Essam](https://github.com/OmaarrEssam), [Khairy Mohamed](https://github.com/khairy-mo-001-cmd), and [Muhannad Ahmed](https://github.com/themuhannad)
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-189FDD?logo=xgboost&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+---
+
+## Overview
+
+| Member | Role | Key Responsibilities |
 |---|---|---|
-| R² | 0.852 | 0.862 |
-| MAE | $2,711 | $2,659 |
-| RMSE | $5,420 | $5,235 |
+| **Mohamed Farag Mansour** *(Member 1)* | Data Collection & Integration | Collecting data from CSV, APIs & web scraping; unifying schemas & data types; integrating sources and refining merges post-EDA |
+| **Omar Essam Mohamed** *(Member 2)* | Data Understanding & Cleaning | Exploratory Data Analysis (EDA), missing values & outlier analysis, and building the data cleaning pipeline |
+| **Khairy Mohamed Khairy** *(Member 3)* | Preprocessing, Feature Engineering & Modeling | Train/test split, encoding & scaling pipeline, feature engineering, training & comparing regression models, hyperparameter tuning, and exporting the final model |
+| **Muhannad Ahmed AbdelBadie** *(Member 4)* | Evaluation & Deployment | Initial & final model evaluation ($R^2$, MAE, RMSE), error analysis & plots, and building/deploying the Streamlit dashboard, Flask API & Docker setup |
+| **Whole Team** | Business Understanding & Final Delivery | Problem definition, target & features scoping, testing, technical documentation, final report, and presentation |
 
-The model carries one price rule: more miles can never raise the estimate
-(`final_model.monotone_constraints` in `src/conf/design.json`). Without it the
-same settings scored 0.858 / 0.868, but 23% of mileage steps went the wrong way
-(`python experiments/probe_prices.py`).
+Full pipeline: `data/` → `notebooks/` → `src/` → `src/resources/best_model.pkl` → `streamlit_app.py` / `run_app.py`
 
-Price outliers were filtered on the whole dataset before the train/test split, so
-these scores are optimistic for unusual listings. See
-[docs/09_model_evaluation.md](docs/09_model_evaluation.md).
+---
 
-## Project structure
+## Project Structure
 
+```text
+Car-Value-Prediction/
+├── app_pages/
+│   ├── market_insights.py
+│   ├── model_performance.py
+│   └── price_check.py
+├── docs/
+│   ├── 01_business_understanding.md
+│   ├── 02_data_collection.md
+│   ├── 03_data_integration.md
+│   ├── 04_eda_and_cleaning.md
+│   ├── 05_feature_engineering.md
+│   ├── 06_machine_learning.md
+│   ├── 07_hyperparameter_tuning_and_export.md
+│   ├── 08_model_selection.md
+│   ├── 09_model_evaluation.md
+│   ├── 10_car_list_sources.md
+│   └── 11_dashboard_questions.md
+├── experiments/
+│   ├── ablation.py
+│   ├── confirm.py
+│   ├── hardware.py
+│   ├── probe_prices.py
+│   ├── stage_a.py
+│   ├── stage_b.py
+│   └── results/
+├── notebooks/
+│   ├── 01_business_understanding.ipynb
+│   ├── 02_data_collection.ipynb
+│   ├── 03_data_integration.ipynb
+│   ├── 04_eda_and_cleaning.ipynb
+│   ├── 05_feature_engineering.ipynb
+│   ├── 06_machine_learning.ipynb
+│   ├── 07_hyperparameter_tuning_and_export.ipynb
+│   ├── 08_model_tuning_gpu.ipynb
+│   └── 09_model_evaluation.ipynb
+├── reports/
+│   ├── figures/
+│   └── presentation/
+│       └── Car_Value_Prediction_DEPI.pptx
+├── src/
+│   ├── conf/
+│   │   ├── config.py
+│   │   ├── design.json
+│   │   └── vehicle_rules.json
+│   ├── main/
+│   │   ├── compatibility.py
+│   │   ├── dashboard.py
+│   │   ├── evaluation.py
+│   │   ├── features.py
+│   │   ├── labels.py
+│   │   ├── model.py
+│   │   ├── predict.py
+│   │   ├── robustness.py
+│   │   ├── text_normalize.py
+│   │   ├── ui.py
+│   │   └── vehicle_specs.py
+│   ├── resources/
+│   │   ├── best_model.pkl
+│   │   ├── compatibility.json
+│   │   ├── model_metadata.json
+│   │   ├── vehicle_specs.json
+│   │   ├── data/
+│   │   └── metrics/
+│   ├── template_app/
+│   │   └── app.py
+│   ├── utils/
+│   │   ├── io.py
+│   │   └── logger.py
+│   ├── data_collection.py
+│   ├── data_integration.py
+│   └── data_cleaning.py
+├── tests/
+│   ├── postman_collection.json
+│   ├── test_api.py
+│   ├── test_dashboard.py
+│   ├── test_evaluation.py
+│   └── test_predict.py
+├── .streamlit/
+│   └── config.toml
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── run.py
+├── run_app.py
+├── streamlit_app.py
+└── Readme.md
 ```
-├── src
-│   ├── conf           # project configuration (design.json) and config.py
-│   ├── main           # training, prediction, evaluation and plots
-│   ├── resources      # trained model, data split, metrics and predictions
-│   ├── template_app   # all logic of the Flask application
-│   └── utils          # helper functions
-├── tests              # test suite, test_all.sh, Postman collection
-├── docker-compose.yml # Flask API and Streamlit services
-├── Dockerfile         # image that installs, tests and runs the application
-├── logs.log           # log file, filled when the code runs
-├── Readme.md
-├── requirements.txt   # pip freeze of the application environment
-├── run_app.py         # entry point of the Flask application
-└── run.py             # entry point for local usage
-```
 
-Also in the repository, for the team workflow: `notebooks/`, `docs/`,
-`reports/`, `experiments/` (model benchmarks and the earlier run logs and
-metrics, not used to predict), `streamlit_app.py`, and the earlier stage scripts
-in `src/`. Those stage scripts (`05`-`07`) still write to an `artifacts/` folder
-if rerun; it is ignored by Git and not read by the application.
+---
 
-## Setup
+## Getting Started
 
-Use Python 3.11. With `venv`:
+### 1. Clone & Install
 
-```powershell
-py -3.11 -m venv .venv
-```
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-```powershell
+```bash
+git clone [https://github.com/TheMohamedFarag/Car-Value-Prediction.git](https://github.com/TheMohamedFarag/Car-Value-Prediction.git)
+cd Car-Value-Prediction
 pip install -r requirements.txt
 ```
 
-Or with conda:
+*(Optional: install `requirements-experiments.txt` to re-run benchmarks or `requirements-dev.txt` for notebooks and tests).*
 
-```powershell
-conda create --name car_value python=3.11
-```
+### 2. Run Locally (CLI)
 
-```powershell
-conda activate car_value
-```
-
-```powershell
-pip install -r requirements.txt
-```
-
-Optional extras: `requirements-experiments.txt` (rerun the benchmarks) and
-`requirements-dev.txt` (also notebooks).
-
-**Data:** the cleaned CSV is not in Git. Predicting needs no data file. The
-training split built from it is in `src/resources/data/split_data.pkl`.
-
-## Local usage
-
-```powershell
+```bash
+# Single car prediction
 python run.py predict --make toyota --model camry --year 2015 --mileage 90000
-```
 
-```powershell
+# Batch CSV prediction
 python run.py predict --csv cars.csv --out predictions.csv
-```
 
-```powershell
+# Train, evaluate, or run robustness checks
 python run.py train
-```
-
-```powershell
 python run.py evaluate
-```
-
-```powershell
 python run.py robustness
 ```
 
-## Flask API
+### 3. Launch Streamlit Dashboard
 
-```powershell
-python run_app.py
-```
-
-| Method and path | Purpose |
-|---|---|
-| `GET /health` | is the model loadable |
-| `GET /model-info` | model, parameters, metrics |
-| `POST /predict` | one car, a list, or `{"records": [...]}` |
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/predict -ContentType "application/json" -Body '{"make":"toyota","model":"camry","year":2015,"mileage":90000}'
-```
-
-**Postman:** import `tests/postman_collection.json`, start the API, then send the
-requests in the collection.
-
-## Streamlit dashboard
-
-```powershell
+```bash
 streamlit run streamlit_app.py
 ```
 
-Three pages: **Market insights** (prices in the data), **Model performance**
-(accuracy, model comparison, weak spots) and **Price check** (fair price, range
-and, given an asking price, a Good Deal / Fair Price / Overpriced verdict; the
-band is set in `design.json` -> `verdict`). The API accepts `asking_price` too.
+The dashboard includes three interactive pages:
+* **Market Insights:** Distributions and market trends across price bands, model years, mileage, and top makes.
+* **Model Performance:** Cross-validation vs. held-out test metrics, 8-model comparison, and error analysis.
+* **Price Check:** Single-car fair price estimator with likely price range, deal verdict, and CSV batch scoring.
 
-The Price check dropdowns depend on each other (make -> model -> year -> body
-type -> fuel -> cylinders -> drive -> transmission). Drive, fuel, cylinders and
-transmission list what the model was built with in that year, according to the
-US EPA fuel economy data (https://www.fueleconomy.gov/feg/download.shtml);
-body styles, heavy-duty trucks and big vans come from hand-written rules in
-`src/conf/vehicle_rules.json`. The training listings only order the choices, and
-decide alone for the few models the reference does not know. The page blocks
-combinations that do not go together. CSV rows and API calls are not blocked,
-but get a `consistency` column / `issues` list.
+### 4. Launch Flask REST API
 
-Rebuild the tables with `python -m src.main.compatibility` (training does it
-automatically). To refresh the EPA reference, download `vehicles.csv.zip` and run
-`python -I src/main/vehicle_specs_build.py vehicles.csv.zip src/resources/vehicle_specs.json`.
-
-The sources and the cross-check against EPA and NHTSA are described in
-[docs/10_car_list_sources.md](docs/10_car_list_sources.md). Every number and
-message on the dashboard is explained in
-[docs/11_dashboard_questions.md](docs/11_dashboard_questions.md).
-
-The dashboard has a dark and a light theme (`.streamlit/config.toml`); switch
-with System / Light / Dark in the top-right menu. The banner, cards and price
-meter are in `src/main/ui.py`. It only listens on `localhost`.
-
-## Docker
-
-```powershell
-docker build -t car-value-app .
+```bash
+python run_app.py
 ```
 
-```powershell
-docker run --rm -p 5000:5000 car-value-app
-```
+| Method & Endpoint | Description |
+|---|---|
+| `GET /health` | Check API and model readiness |
+| `GET /model-info` | Inspect active model parameters and metrics |
+| `POST /predict` | Predict price and deal verdict for single or batch JSON records |
 
-```powershell
+### 5. Run with Docker
+
+```bash
 docker compose up --build
 ```
 
-The build runs the test suite and fails if a test fails.
+---
 
-## Tests and logging
+## Model Performance
 
-```powershell
-python -m pytest -q
-```
+Eight regression models were benchmarked using 5-fold cross-validation on **163,736 cleaned listings** (130,974 train / 32,744 held-out test). **XGBoost** was selected as the final production model.
 
-Every module logs to `logs.log` with time, level, module, function and line
-number. `logs.log` is committed empty; after cloning, run
-`git update-index --skip-worktree logs.log` so your local log entries never show
-as changes. All settings live in `src/conf/design.json`; `src/conf/config.py` reads
-them (`get_default("NUM_FOLDS")`, `get_default("SCORING")`).
+| Model | CV $R^2$ | CV MAE | CV RMSE | Inference (1 car) | Artifact Size |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **XGBoost (Final)** | **0.8576** | **$2,656** | **$5,320** | 65 ms | 24.7 MB |
+| LightGBM | 0.8544 | $2,678 | $5,379 | 77 ms | 8.1 MB |
+| CatBoost | 0.8483 | $2,711 | $5,491 | 35 ms | 19.0 MB |
+| HistGradientBoosting | 0.8420 | $2,778 | $5,604 | 79 ms | 4.6 MB |
+| Random Forest | 0.8223 | $2,960 | $5,944 | 111 ms | 608.1 MB |
+| Ridge | 0.7351 | $3,886 | $7,257 | 40 ms | 0.2 MB |
+| Linear Regression | 0.7349 | $3,887 | $7,259 | 37 ms | 0.2 MB |
+| Lasso | 0.7349 | $3,886 | $7,260 | 39 ms | 0.2 MB |
 
-## Version control
+### Final Held-Out Test Evaluation (XGBoost)
 
-Work on a branch, then open a pull request into `main`:
+| Metric | Training | 5-Fold CV | Held-Out Test |
+|---|:---:|:---:|:---:|
+| **$R^2$** | 0.953 | 0.857 | **0.868** |
+| **MAE** | $1,944 | $2,654 | **$2,598** |
+| **RMSE** | $3,070 | $5,322 | **$5,116** |
 
-```powershell
-git checkout -b feature/my-change
-```
+> **Note:** An optional monotonic mileage constraint (`final_model.monotone_constraints` in `src/conf/design.json`) is also supported to enforce non-increasing price estimates as mileage rises (Test $R^2$: `0.862`, MAE: `$2,659`). See [docs/09_model_evaluation.md](docs/09_model_evaluation.md) for full details.
 
-```powershell
-git add -A
-```
+---
 
-```powershell
-git commit -m "Describe the change"
-```
+## Contact
 
-```powershell
-git push -u origin feature/my-change
-```
+**Mohamed Farag Mansour** — [GitHub](https://github.com/TheMohamedFarag) · [LinkedIn](https://www.linkedin.com/in/mohamed-farag-37105134b/)
+
+**Omar Essam Mohamed** — [GitHub](https://github.com/OmaarrEssam) · [LinkedIn](https://www.linkedin.com/in/omar-essam-mohamed/)
+
+**Khairy Mohamed Khairy** — [GitHub](https://github.com/khairy-mo-001-cmd) · [LinkedIn](https://www.linkedin.com/in/khairy-mohamed/)
+
+**Muhannad Ahmed AbdelBadie** — [GitHub](https://github.com/themuhannad) · [LinkedIn](https://www.linkedin.com/in/muhannadyoussef/)
